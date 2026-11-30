@@ -59,6 +59,13 @@ textarea{resize:vertical}
 .cgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,310px),1fr));gap:12px}
 .cc{text-align:left;background:var(--surface);border:1px solid var(--line);border-radius:8px;padding:.95rem 1rem;cursor:pointer;display:flex;flex-direction:column;gap:.55rem;min-width:0}
 .cc:hover{border-color:var(--accent)}
+.rvs{display:flex;gap:.4rem;flex-wrap:wrap;border-top:1px solid var(--line);padding-top:.55rem}
+.rvs span{flex:1 1 0;min-width:6.2rem;font-size:12px;border-radius:6px;padding:.28rem .5rem;display:flex;flex-direction:column;line-height:1.25;border:1px solid transparent}
+.rvs b{font-weight:600}
+.rvs .rv-ok{background:#12803a;color:#fff}
+.rvs .rv-mid{background:#f5c518;color:#3a2e00}
+.rvs .rv-bad{background:#c62828;color:#fff}
+.rvs .rv-no{background:transparent;color:var(--muted,#8a94a6);border-color:var(--line)}
 .cc .code{font-size:12px;font-weight:600;color:var(--accent);letter-spacing:.04em}
 .cc .nm{font-family:var(--fd);font-size:1.1rem;line-height:1.3}
 .meta{display:flex;flex-wrap:wrap;gap:.2rem .9rem;font-size:13px;color:var(--muted)}
@@ -600,7 +607,11 @@ function courseCard(c){
   return '<button class="cc" data-act="open-course" data-id="'+c.id+'"><div><div class="code">'+esc(c.code||'ไม่ระบุรหัสวิชา')+'</div><div class="nm">'+esc(c.name)+'</div></div>'
    +'<div class="meta"><span>ห้อง '+esc(k?k.name:'-')+'</span><span>'+st.n+' คน</span><span>ภาค '+esc(c.term)+'/'+esc(c.year)+'</span>'+(adm?'<span>'+esc(t?t.name:'ไม่ระบุครู')+'</span>':'')+'</div>'
    +'<div><div class="meta" style="justify-content:space-between"><span>กรอกคะแนนแล้ว</span><span>'+r1(st.fill)+'%</span></div><div class="bar"><i style="width:'+st.fill+'%"></i></div></div>'
-   +'<div class="meta"><span>เช็คเวลาเรียน '+st.rec.length+' ครั้ง</span><span>ตัวชี้วัด '+c.inds.length+'</span><span>ผ่าน '+pass+'/'+st.n+'</span>'+(rs?'<span>รอผล (ร) '+rs+'</span>':'')+'</div></button>';
+   +'<div class="meta"><span>เช็คเวลาเรียน '+st.rec.length+' ครั้ง</span><span>ตัวชี้วัด '+c.inds.length+'</span><span>ผ่าน '+pass+'/'+st.n+'</span>'+(rs?'<span>รอผล (ร) '+rs+'</span>':'')+'</div>'+rvStrip(c)+'</button>';
+}
+function rvState(c,r){var R=(c.rv||{})[r]||{},it=R.items||{},sg=R.sign||{},n=RVB[r-1].length,ok=0,bad=0;for(var i=0;i<n;i++){if(it[i]==='ok')ok++;else if(it[i]==='bad')bad++;}var sc=Object.keys(sg).length;
+  if(bad)return ['bad','ไม่ผ่าน'];if(ok===n&&sc>=5)return ['ok','ตรวจแล้ว'];if(ok||sc)return ['mid','กำลังตรวจ'];return ['no','ยังไม่ตรวจ'];}
+function rvStrip(c){return '<div class="rvs" title="สถานะการตรวจ ปพ.5">'+[1,2,3].map(function(r){var s=rvState(c,r);return '<span class="rv-'+s[0]+'"><b>ครั้งที่ '+r+'</b>'+s[1]+'</span>';}).join('')+'</div>';
 }
 function formNewCourse(){
   var adm=isView();
