@@ -310,9 +310,9 @@ var RPC={apiPublic:function(){return ['pp_public',{}];},
   apiImportCourses:function(a){return ['pp_import_courses',{token:a[0],courses:a[1]}];}};
 function netErr(e){return new Error((e&&e.message&&!/Failed to fetch|NetworkError|Load failed/i.test(e.message))?e.message:'เชื่อมต่อเซิร์ฟเวอร์ไม่สำเร็จ (ตรวจสอบอินเทอร์เน็ต)');}
 function sbCall(fn,body){
-  var h={'Content-Type':'application/json','Prefer':'params=single-object','apikey':CONF.SUPABASE_KEY};
+  var h={'Content-Type':'application/json','apikey':CONF.SUPABASE_KEY};
   if(/^eyJ/.test(CONF.SUPABASE_KEY))h['Authorization']='Bearer '+CONF.SUPABASE_KEY;
-  return fetch(CONF.SUPABASE_URL.replace(/\/+$/,'')+'/rest/v1/rpc/'+fn,{method:'POST',headers:h,body:JSON.stringify(body)})
+  return fetch(CONF.SUPABASE_URL.replace(/\/+$/,'')+'/rest/v1/rpc/'+fn,{method:'POST',headers:h,body:JSON.stringify({p:body})})
    .catch(function(e){throw netErr(e);})
    .then(function(r){return r.text().then(function(t){var j=null;try{j=JSON.parse(t);}catch(e){}
      if(!r.ok)throw new Error((j&&(j.message||j.hint))||('เซิร์ฟเวอร์ตอบกลับผิดพลาด ('+r.status+')'));
