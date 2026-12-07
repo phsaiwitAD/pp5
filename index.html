@@ -59,6 +59,14 @@ textarea{resize:vertical}
 .cgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,310px),1fr));gap:12px}
 .cc{text-align:left;background:var(--surface);border:1px solid var(--line);border-radius:8px;padding:.95rem 1rem;cursor:pointer;display:flex;flex-direction:column;gap:.55rem;min-width:0}
 .cc:hover{border-color:var(--accent)}
+.dtab td,.dtab th{text-align:center;vertical-align:middle;min-width:5.2rem}
+.dtab tfoot td{border-top:2px solid var(--line);background:var(--surface2)}
+.dbar{height:5px;border-radius:3px;background:var(--line);margin-top:3px;overflow:hidden}
+.dbar i{display:block;height:100%;background:var(--accent)}
+.dstk{display:flex;height:14px;border-radius:4px;overflow:hidden;background:var(--line);min-width:10rem}
+.dstk i{display:block;height:100%;min-width:0;flex:0 0 auto;padding:0;margin:0;font-size:0}
+.dstk .g3{background:#12803a}.dstk .g2{background:#4caf75}.dstk .g1{background:#f5c518}.dstk .g0{background:#c62828}
+@media print{.top,.row .btn,.svs,#toast{display:none!important}body{background:#fff}.card{break-inside:avoid;border:1px solid #ccc}}
 .rvs{display:flex;gap:.4rem;flex-wrap:wrap;border-top:1px solid var(--line);padding-top:.55rem}
 .rvs span{flex:1 1 0;min-width:6.2rem;font-size:12px;border-radius:6px;padding:.28rem .5rem;display:flex;flex-direction:column;line-height:1.25;border:1px solid transparent}
 .rvs b{font-weight:600}
@@ -453,6 +461,62 @@ function asmLevel(arr,n){
 function asmOf(c,k,sid){return asmLevel(c[k][sid],ASM[k].items.length);}
 
 
+
+/* ---------- แดชบอร์ดสรุปผล ---------- */
+var AREAS=['ภาษาไทย','คณิตศาสตร์','วิทยาศาสตร์และเทคโนโลยี','สังคมศึกษา ศาสนา และวัฒนธรรม','สุขศึกษาและพลศึกษา','ศิลปะ','การงานอาชีพ','ภาษาต่างประเทศ','กิจกรรมพัฒนาผู้เรียน','อื่น ๆ'];
+var AREA_BY={'ท':0,'ค':1,'ว':2,'ส':3,'พ':4,'ศ':5,'ง':6,'อ':7,'จ':7,'ญ':7,'ฝ':7,'ย':7,'ก':8};
+function areaOf(c){if(c.area&&AREAS.indexOf(c.area)>=0)return c.area;var ch=String(c.code||'').trim().charAt(0),i=AREA_BY[ch];return i===undefined?'อื่น ๆ':AREAS[i];}
+function levelOf(c){var k=klassOf(c),m=String(k?k.name:'').match(/^\s*(ป|ม)\.?\s*(\d+)/);return m?m[1]+'.'+m[2]:'อื่น ๆ';}
+function levelRank(l){var m=/^(ป|ม)\.(\d+)$/.exec(l);return m?(m[1]==='ป'?0:10)+Number(m[2]):99;}
+function termKey(c){return String(c.year||'')+'/'+String(c.term||'');}
+function pc(n,d){return d?Math.round(n/d*1000)/10:null;}
+function pcs(v){return v===null?'–':r1(v)+'%';}
+function dashCalc(term){
+  var cs=S.courses.filter(function(c){return !term||termKey(c)===term;}),G={},ASMD={ara:{},chr:{},cmp:{}},levels={},nStu=0;
+  cs.forEach(function(c){
+    var lv=levelOf(c),ar=areaOf(c);levels[lv]=1;
+    var st=courseStats(c);nStu+=st.n;
+    var g=G[ar]=G[ar]||{},cell=g[lv]=g[lv]||{n:0,hi:0};
+    st.res.forEach(function(r){var gr=r.k.grade;if(/^[0-4](\.5)?$/.test(gr)){cell.n++;if(parseFloat(gr)>=3)cell.hi++;}});
+    ['ara','chr','cmp'].forEach(function(k){var o=ASMD[k][lv]=ASMD[k][lv]||{t:0,l:[0,0,0,0],none:0};
+      studs(c).forEach(function(s){var v=asmOf(c,k,s.id);if(v===null)o.none++;else{o.t++;o.l[v]++;}});});
+  });
+  var lvl=Object.keys(levels).sort(function(a,b){return levelRank(a)-levelRank(b);});
+  return {G:G,A:ASMD,levels:lvl,courses:cs.length,students:nStu};
+}
+function dBar(p,cls){return '<div class="dbar'+(cls?' '+cls:'')+'"><i style="width:'+(p||0)+'%"></i></div>';}
+function viewDash(){
+  var terms={};S.courses.forEach(function(c){terms[termKey(c)]=1;});
+  var tl=Object.keys(terms).sort().reverse();
+  if(!UI.dterm||tl.indexOf(UI.dterm)<0)UI.dterm=tl[0]||'';
+  var D=dashCalc(UI.dterm),L=D.levels;
+  var h='<main class="wrap dash"><div class="row" style="justify-content:space-between;margin:1rem 0 .4rem"><div><h2 style="margin:0">แดชบอร์ดสรุปผล</h2><p class="muted sm" style="margin:.2rem 0 0">'+D.courses+' รายวิชา · นักเรียน-รายวิชา '+D.students+' รายการ</p></div>'
+   +'<div class="row">'+fld('ปีการศึกษา/ภาคเรียน','<select data-f="dterm">'+tl.map(function(t){return '<option value="'+esc(t)+'"'+(t===UI.dterm?' selected':'')+'>'+esc(t.replace('/',' ภาคเรียนที่ '))+'</option>';}).join('')+'</select>')+'<button class="btn" data-act="dash-print">พิมพ์ / บันทึก PDF</button></div></div>';
+  if(!D.courses)return h+'<div class="card"><p class="muted">ยังไม่มีรายวิชาในภาคเรียนนี้</p></div></main>';
+  /* 1 ผลการเรียน >= 3 */
+  var areas=AREAS.filter(function(a){return D.G[a]&&a!=='กิจกรรมพัฒนาผู้เรียน';}),tot={};
+  h+='<section class="card"><h3>1) ร้อยละของนักเรียนที่ได้ผลการเรียน 3.0 ขึ้นไป แยกกลุ่มสาระฯ และระดับชั้น</h3><p class="muted sm" style="margin-bottom:.6rem">คิดจาก (จำนวนที่ได้เกรด 3 ขึ้นไป ÷ จำนวนที่ได้เกรดตัวเลข 0–4) ไม่รวม มส / ร / ผ-มผ / ยังไม่ตัดสิน และไม่รวมวิชากิจกรรม</p>'
+   +'<div class="tw"><table class="dtab"><thead><tr><th style="text-align:left">กลุ่มสาระการเรียนรู้</th>'+L.map(function(l){return '<th>'+esc(l)+'</th>';}).join('')+'<th>รวม</th></tr></thead><tbody>'
+   +areas.map(function(a){var rn=0,rh=0;
+     var cells=L.map(function(l){var x=D.G[a][l];if(!x||!x.n)return '<td class="muted">–</td>';rn+=x.n;rh+=x.hi;tot[l]=tot[l]||{n:0,hi:0};tot[l].n+=x.n;tot[l].hi+=x.hi;var p=pc(x.hi,x.n);return '<td><b>'+pcs(p)+'</b><span class="sm muted"> '+x.hi+'/'+x.n+'</span>'+dBar(p)+'</td>';}).join('');
+     var p=pc(rh,rn);return '<tr><td style="text-align:left">'+esc(a)+'</td>'+cells+'<td>'+(rn?'<b>'+pcs(p)+'</b><span class="sm muted"> '+rh+'/'+rn+'</span>'+dBar(p):'–')+'</td></tr>';}).join('')
+   +'</tbody><tfoot><tr><td style="text-align:left"><b>ทุกกลุ่มสาระ</b></td>'+(function(){var an=0,ah=0;var c=L.map(function(l){var x=tot[l];if(!x)return '<td>–</td>';an+=x.n;ah+=x.hi;var p=pc(x.hi,x.n);return '<td><b>'+pcs(p)+'</b><span class="sm muted"> '+x.hi+'/'+x.n+'</span>'+dBar(p)+'</td>';}).join('');var p=pc(ah,an);return c+'<td><b>'+pcs(p)+'</b><span class="sm muted"> '+ah+'/'+an+'</span>'+dBar(p)+'</td>';})()+'</tr></tfoot></table></div>'
+   +(areas.length?'':'<p class="muted">ยังไม่มีผลการเรียนตัวเลขในภาคเรียนนี้</p>')+'</section>';
+  /* 2-4 assessments */
+  [['ara','2) สรุปผลการประเมินการอ่าน คิดวิเคราะห์ และเขียน'],['chr','3) สรุปผลการประเมินคุณลักษณะอันพึงประสงค์'],['cmp','4) สรุปผลการประเมินสมรรถนะสำคัญของผู้เรียน']].forEach(function(q){
+    var k=q[0],T={t:0,l:[0,0,0,0],none:0};
+    var rows=L.map(function(l){var o=D.A[k][l];if(!o)return '';T.t+=o.t;T.none+=o.none;for(var i=0;i<4;i++)T.l[i]+=o.l[i];return dRow(l,o);}).join('');
+    h+='<section class="card"><h3>'+q[1]+'</h3><p class="muted sm" style="margin-bottom:.6rem">นับทุกรายการประเมินของนักเรียนในแต่ละรายวิชา (ผ่านขึ้นไป = ผ่าน / ดี / ดีเยี่ยม) ไม่รวมรายการที่ยังประเมินไม่ครบ</p>'
+     +'<div class="tw"><table class="dtab"><thead><tr><th style="text-align:left">ระดับชั้น</th><th>ดีเยี่ยม</th><th>ดี</th><th>ผ่าน</th><th>ไม่ผ่าน</th><th style="min-width:11rem">สัดส่วน</th><th>ผ่านขึ้นไป</th><th>ยังไม่ประเมิน</th></tr></thead><tbody>'+rows+'</tbody><tfoot>'+dRow('รวมทุกระดับชั้น',T,true)+'</tfoot></table></div></section>';
+  });
+  return h+'</main>';
+}
+function dRow(lab,o,b){
+  var t=o.t,c=function(i){return t?'<b>'+o.l[i]+'</b><span class="sm muted"> '+pcs(pc(o.l[i],t))+'</span>':'–';};
+  var seg=t?[3,2,1,0].filter(function(i){return o.l[i]>0;}).map(function(i){return '<i class="g'+i+'" style="width:'+(o.l[i]/t*100)+'%" title="'+LV[i]+' '+o.l[i]+'"></i>';}).join(''):'';
+  return '<tr><td style="text-align:left">'+(b?'<b>'+lab+'</b>':esc(lab))+'</td><td>'+c(3)+'</td><td>'+c(2)+'</td><td>'+c(1)+'</td><td>'+c(0)+'</td><td><div class="dstk">'+seg+'</div></td><td>'+(t?'<b>'+pcs(pc(t-o.l[0],t))+'</b>':'–')+'</td><td class="muted">'+o.none+'</td></tr>';
+}
+
 /* ---------- ตารางสอน / วันที่ของแต่ละคาบ ---------- */
 function pISO(v){var p=String(v||'').split('-').map(Number);return p.length===3&&p[0]&&p[1]&&p[2]?new Date(p[0],p[1]-1,p[2]):null;}
 var WEEKS=20;
@@ -586,7 +650,8 @@ function viewLogin(){
 function topbar(){
   var u=UI.user,adm=isView();
   return '<header class="top"><div class="tl">'+(S.school.logo&&S.school.logo.url?'<img class="tlogo" src="'+esc(S.school.logo.url)+'" alt="">':'')+'<span class="brand">'+esc(S.school.name)+'</span><span class="muted sm">ปพ.5 ออนไลน์ · ปีการศึกษา '+esc(S.school.year)+'</span></div><nav class="tn">'
-   +'<button class="btn sm'+(UI.view!=='admin'?' on':'')+'" data-act="nav" data-v="courses">รายวิชา</button>'
+   +'<button class="btn sm'+(UI.view!=='admin'&&UI.view!=='dash'?' on':'')+'" data-act="nav" data-v="courses">รายวิชา</button>'
+   +((adm||isRev())?'<button class="btn sm'+(UI.view==='dash'?' on':'')+'" data-act="nav" data-v="dash">แดชบอร์ด</button>':'')
    +(adm?'<button class="btn sm'+(UI.view==='admin'?' on':'')+'" data-act="nav" data-v="admin">จัดการระบบ</button>':'')
    +'<span class="svs" id="sv"></span><span class="who">'+esc(u.name)+' <span class="role">'+(u.role==='exec'?'ผู้บริหาร (ดูอย่างเดียว)':u.role==='reviewer'?'ผู้ตรวจ'+(POSN[u.pos]?' · '+POSN[u.pos]:''):adm?'ผู้ดูแล':'ครู')+'</span></span><button class="btn sm" data-act="logout">ออกจากระบบ</button></nav></header>';
 }
@@ -647,6 +712,7 @@ function tabSetup(c){
   var h='<section class="card"><h3>ข้อมูลรายวิชา</h3><div class="fgrid">'
    +fld('ชื่อวิชา','<input data-f="cf" data-k="name" value="'+esc(c.name)+'">')
    +fld('รหัสวิชา','<input data-f="cf" data-k="code" value="'+esc(c.code)+'">')
+   +fld('กลุ่มสาระการเรียนรู้ (ใช้ในแดชบอร์ด)','<select data-f="cf" data-k="area"><option value="">อัตโนมัติจากรหัสวิชา ('+esc(areaOf(Object.assign({},c,{area:''})))+')</option>'+opts(AREAS.map(function(a){return [a,a];}),c.area||'')+'</select>')
    +fld('ห้องเรียน','<select data-f="cf" data-k="classId">'+opts(classOpts(),c.classId)+'</select>')+(c.classId===OTHER?fld('ชื่อห้อง (พิมพ์เอง)','<input data-f="cf" data-k="otherClass" value="'+esc(c.otherClass||'')+'" placeholder="เช่น ม.4/ชุมนุม">'):'')
    +(adm?fld('ครูผู้สอน','<select data-f="cf" data-k="teacherId">'+opts(S.teachers.map(function(t){return [t.id,t.name];}),c.teacherId)+'</select>'):'')
    +fld('จำนวนคาบต่อภาคเรียน (ระบบสร้างช่องเวลาเรียนให้ตามจำนวนนี้)','<input data-f="cf" data-k="hours" data-t="n" inputmode="numeric" value="'+esc(c.hours)+'">')
@@ -895,14 +961,13 @@ var RVB=[
  ['รายละเอียดหน้าปก','ข้อมูลนักเรียน','การเช็คเวลาเรียน','ตัวชี้วัด/ผลการเรียน','สัดส่วนคะแนน'],
  ['การเช็คเวลาเรียน','คะแนนก่อนกลางภาค','คะแนนกลางภาค'],
  ['การเช็คเวลาเรียน','คะแนนหลังกลางภาค','คะแนนปลายภาค','ประเมินผลการเรียน','ประเมินคุณลักษณะอันพึงประสงค์','ประเมินการอ่าน คิด วิเคราะห์ และเขียน']];
-function myPos(){var u=UI.user;if(!u)return '';if(u.role==='teacher')return 'teacher';if(u.role==='reviewer')return u.pos||'';return '';}
+function myPos(){var u=UI.user;if(u&&u.role==='reviewer')return u.pos||'';return '';}
 function thD(s){if(!s)return '';var m=/^(\d{4})-(\d{2})-(\d{2})/.exec(s);if(!m)return s;var M=['','ม.ค.','ก.พ.','มี.ค.','เม.ย.','พ.ค.','มิ.ย.','ก.ค.','ส.ค.','ก.ย.','ต.ค.','พ.ย.','ธ.ค.'];return (+m[3])+' '+M[+m[2]]+' '+(+m[1]+543);}
 function tabReview(c){
-  var pos=myPos(),can=!!UI.user&&UI.user.role!=='exec',rv=c.rv||{};
+  var pos=myPos(),can=!!UI.user&&UI.user.role!=='exec'&&UI.user.role!=='teacher',rv=c.rv||{};
   var h='<div class="card"><h3>ตรวจความเรียบร้อยของ ปพ.5</h3><p class="muted sm" style="margin-bottom:.6rem">ติ๊กผลการตรวจรายการต่าง ๆ แล้วกด "ลงชื่อรับรอง" ด้วยบัญชีของตนเอง ลายเซ็นและวันที่จะไปปรากฏในหน้า 1 (แบบบันทึกการตรวจสอบ) ของไฟล์ ปพ.5 อัตโนมัติ'
-   +(UI.user.role==='exec'?' <b>(ผู้บริหารดูได้อย่างเดียว)</b>':'')+'</p><div class="row"><button class="btn sm" data-act="rv-refresh">โหลดสถานะล่าสุด</button>'
+   +(UI.user.role==='exec'?' <b>(ผู้บริหารดูได้อย่างเดียว)</b>':UI.user.role==='teacher'?' <b>(ครูเจ้าของวิชาดูผลการตรวจได้อย่างเดียว การติ๊กและลงชื่อทำโดยผู้ตรวจที่ผู้ดูแลระบบกำหนด)</b>':'')+'</p><div class="row"><button class="btn sm" data-act="rv-refresh">โหลดสถานะล่าสุด</button>'
    +(pos?'<span class="muted sm">คุณลงชื่อในฐานะ: <b>'+POSN[pos]+'</b></span>':(can?'<span class="muted sm">บัญชีนี้ติ๊กรายการได้ แต่ไม่มีตำแหน่งสำหรับลงชื่อ</span>':''))+'</div>';
-  if(UI.user.role==='teacher')h+='<div class="row" style="margin-top:.7rem"><span class="muted sm">ลายเซ็นของครู:</span>'+(c.tsig?'<img src="'+esc(c.tsig)+'" alt="" style="height:38px;border:1px solid var(--line);border-radius:6px;background:#fff">':'<span class="muted sm">ยังไม่มี</span>')+'<input type="file" accept="image/*" data-f="rvtsig" style="max-width:15rem">'+(c.tsig?'<button class="btn sm" data-act="rv-tsig-clear">ลบลายเซ็น</button>':'')+'</div>';
   if(UI.user.role==='reviewer'){var me=(S.reviewers||[]).filter(function(x){return x.id===UI.user.id;})[0];if(!me||!me.sig){}}
   h+='</div>';
   RVB.forEach(function(items,bi){
@@ -920,7 +985,7 @@ function tabReview(c){
   });
   return h;
 }
-function rvSig(c,p,s){var x=(S.reviewers||[]).filter(function(q){return q.id===(s&&s.by);})[0];if(x)return x.sig||'';return p==='teacher'?(c.tsig||''):'';}
+function rvSig(c,p,s){var x=(S.reviewers||[]).filter(function(q){return q.id===(s&&s.by);})[0];if(x)return x.sig||'';return '';}
 function rvSigs(c){var o={};Object.keys(c.rv||{}).forEach(function(r){var sg=(c.rv[r]||{}).sign||{};Object.keys(sg).forEach(function(p){var g=rvSig(c,p,sg[p]);if(g&&!o[p])o[p]=g;});});return o;}
 function rvSend(c,r,data){
   setSv('กำลังบันทึก…');
@@ -1072,7 +1137,7 @@ function render(fresh){
   var h;
   if(UI.loading)h='<p class="muted" style="padding:4rem 0;text-align:center">กำลังโหลด…</p>';
   else if(!UI.user)h=viewLogin();
-  else h=topbar()+(UI.view==='admin'&&isView()?viewAdmin():(UI.view==='course'&&curCourse()?viewCourse():viewCourses()));
+  else h=topbar()+(UI.view==='dash'&&(isView()||isRev())?viewDash():UI.view==='admin'&&isView()?viewAdmin():(UI.view==='course'&&curCourse()?viewCourse():viewCourses()));
   root.innerHTML=h;
   if(fresh===true){window.scrollTo(0,0);}
   else{[].forEach.call(document.querySelectorAll('.tw'),function(e,i){if(tws[i]){e.scrollLeft=tws[i][0];e.scrollTop=tws[i][1];}});window.scrollTo(0,sy);}
@@ -1093,12 +1158,13 @@ function codeTaken(u,exceptId){u=String(u).toLowerCase();return u===String(UI.ad
 
 /* ---------- actions ---------- */
 var A={};
+A['dash-print']=function(){window.print();};
 A['rv-tick']=function(el){var c=curCourse(),r=el.dataset.r,i=el.dataset.i,v=el.dataset.v,cur=((c.rv||{})[r]||{items:{}}).items[i];var o={};o[i]=cur===v?'':v;rvSend(c,r,{items:o});};
 A['rv-all']=function(el){var c=curCourse(),r=el.dataset.r,o={};RVB[+r-1].forEach(function(t,i){o[i]='ok';});rvSend(c,r,{items:o});};
 A['rv-sign']=function(el){var c=curCourse(),r=el.dataset.r,on=el.dataset.v==='1';
   if(on){var R=(c.rv||{})[r]||{items:{}},n=RVB[+r-1].filter(function(t,i){return !R.items[i];}).length;
     if(n&&!confirm('ยังมี '+n+' รายการที่ไม่ได้ติ๊กผลการตรวจ ต้องการลงชื่อต่อหรือไม่?'))return;
-    if(UI.user.role==='teacher'&&!c.tsig&&!confirm('ยังไม่ได้อัปโหลดลายเซ็นของครู จะลงชื่อเป็นข้อความเท่านั้น ต้องการต่อหรือไม่?'))return;
+    if(!rvSig(c,myPos(),{by:UI.user.id}))if(!confirm('ผู้ตรวจนี้ยังไม่มีรูปลายเซ็น (ให้ผู้ดูแลระบบอัปโหลดในแท็บ ผู้ตรวจ ปพ.5) จะลงชื่อโดยไม่มีรูปลายเซ็น ต้องการต่อหรือไม่?'))return;
     var me=(S.reviewers||[]);}
   var d={sign:on};if(on&&!((c.rv||{})[r]||{}).date)d.date=today();rvSend(c,r,d);};
 A['rv-refresh']=function(){boot().then(function(){UI.view='course';render(true);}).catch(function(){});};
@@ -1241,8 +1307,8 @@ function sheetExport(name,rows){gs('apiExportRows',[TOKEN,name,JSON.stringify(ro
 A['sheet-export']=function(){var c=curCourse(),b=buildRows(c);sheetExport((c.code||c.name)+' '+(klassOf(c)||{}).name,[b.head].concat(b.rows));};
 A['all-sheet']=function(){sheetExport('ทุกรายวิชา '+today(),buildAll());};
 
-var ROSAFE={nav:1,logout:1,'open-course':1,tab:1,atab:1,'exp-all':1,'exp-none':1,'exp-go':1,'csv-dl':1,'tsv-copy':1,'all-csv':1,'all-copy':1,'col-toggle':1,'rv-tick':1,'rv-all':1,'rv-sign':1,'rv-refresh':1,'rv-tsig-clear':1};
-var ROFIELD={rvdate:1,rvtsig:1,exp:1,expfill:1,expfmt:1,stucls:1,tfilter:1};
+var ROSAFE={nav:1,logout:1,'open-course':1,tab:1,atab:1,'exp-all':1,'exp-none':1,'exp-go':1,'csv-dl':1,'tsv-copy':1,'all-csv':1,'all-copy':1,'col-toggle':1,'rv-tick':1,'rv-all':1,'rv-sign':1,'rv-refresh':1,'rv-tsig-clear':1,'dash-print':1};
+var ROFIELD={dterm:1,rvdate:1,rvtsig:1,exp:1,expfill:1,expfmt:1,stucls:1,tfilter:1};
 function lockRO(){
   if(!isRO())return;
   [].forEach.call(root.querySelectorAll('input,select,textarea'),function(el){
@@ -1472,6 +1538,7 @@ root.addEventListener('change',function(e){
   else if(f==='clsadv'){var k3=klass(id);if(k3){k3.advisor=v.trim();save();}}
   else if(f==='cls'){var k2=klass(id);if(k2&&v.trim()){k2.name=v.trim();save();}else render();}
   else if(f==='stucls'){UI.adminClass=v;render();}
+  else if(f==='dterm'){UI.dterm=v;render();}
   else if(f==='rvr'){var rx=(S.reviewers||[]).filter(function(q){return q.id===id;})[0];if(!rx)return;if((k==='user'||k==='code')&&!v.trim()){toast('ห้ามเว้นว่าง');render();return;}if(k==='user'&&(codeTaken(v.trim(),id)||(S.reviewers||[]).some(function(q){return q.id!==id&&String(q.user).toLowerCase()===v.trim().toLowerCase();}))){toast('ชื่อผู้ใช้นี้ซ้ำกับผู้ใช้อื่น');render();return;}rx[k]=v.trim();save();}
   else if(f==='rvrsig'){var rf=el.files&&el.files[0],rx2=(S.reviewers||[]).filter(function(q){return q.id===id;})[0];if(!rf||!rx2)return;sigFile(rf,function(u){rx2.sig=u;save();render();toast('บันทึกลายเซ็นแล้ว');});}
   else if(f==='rvtsig'){var tf=el.files&&el.files[0];if(!tf)return;sigFile(tf,function(u){S.courses.forEach(function(q){if(q.teacherId===UI.user.id){q.tsig=u;dirtyC[q.id]=true;}});kick();render();toast('บันทึกลายเซ็นครูในทุกรายวิชาของท่านแล้ว');});}
