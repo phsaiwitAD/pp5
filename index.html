@@ -59,13 +59,47 @@ textarea{resize:vertical}
 .cgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,310px),1fr));gap:12px}
 .cc{text-align:left;background:var(--surface);border:1px solid var(--line);border-radius:8px;padding:.95rem 1rem;cursor:pointer;display:flex;flex-direction:column;gap:.55rem;min-width:0}
 .cc:hover{border-color:var(--accent)}
-.dtab td,.dtab th{text-align:center;vertical-align:middle;min-width:5.2rem}
-.dtab tfoot td{border-top:2px solid var(--line);background:var(--surface2)}
-.dbar{height:5px;border-radius:3px;background:var(--line);margin-top:3px;overflow:hidden}
-.dbar i{display:block;height:100%;background:var(--accent)}
-.dstk{display:flex;height:14px;border-radius:4px;overflow:hidden;background:var(--line);min-width:10rem}
-.dstk i{display:block;height:100%;min-width:0;flex:0 0 auto;padding:0;margin:0;font-size:0}
-.dstk .g3{background:#12803a}.dstk .g2{background:#4caf75}.dstk .g1{background:#f5c518}.dstk .g0{background:#c62828}
+.dash{max-width:1100px}
+.dhero{display:flex;justify-content:space-between;align-items:flex-end;gap:1rem;flex-wrap:wrap;margin:1rem 0;padding:1.5rem 1.6rem;border-radius:16px;color:#fff;background:linear-gradient(135deg,#1c3277 0%,#2d5ad6 55%,#4b7bff 100%);box-shadow:0 10px 30px rgba(36,63,143,.28);position:relative;overflow:hidden}
+.dhero:after{content:"";position:absolute;right:-60px;top:-80px;width:260px;height:260px;border-radius:50%;background:rgba(255,255,255,.08)}
+.dhero h2{margin:.1rem 0;font-size:1.7rem;color:#fff}.dhero p{margin:0;opacity:.85}.dhero .dk{font-size:12px;letter-spacing:.12em;opacity:.75}
+.dctl{display:flex;gap:.5rem;align-items:center;position:relative;z-index:1}.dctl select{background:rgba(255,255,255,.95);color:#17212c;border:0;border-radius:8px;padding:.45rem .6rem}.dctl .btn{background:rgba(255,255,255,.16);color:#fff;border:1px solid rgba(255,255,255,.4)}
+.dkpis{display:grid;grid-template-columns:repeat(4,1fr);gap:.8rem;margin-bottom:.8rem}
+.kpi{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:1rem 1.1rem;display:flex;flex-direction:column;gap:.1rem;box-shadow:0 2px 8px rgba(0,0,0,.04)}
+.kpi b{font-size:2rem;line-height:1.1}.kpi span{color:var(--muted);font-size:13px}.kpi .ki{font-size:1.4rem}
+.kpi.big{flex-direction:row;align-items:center;gap:.9rem}.kpi.big .kt{font-size:1rem}.kpi.warn b{color:var(--bad)}
+.dins{display:grid;grid-template-columns:repeat(3,1fr);gap:.8rem;margin-bottom:.8rem}
+.ins{border-radius:12px;padding:.8rem 1rem;background:var(--surface2);border:1px solid var(--line);display:flex;flex-direction:column}
+.ins small{color:var(--muted)}.ins b{font-size:1.05rem}.ins span{font-weight:700}
+.ins.hi{background:var(--ok-soft);border-color:transparent}.ins.hi span{color:var(--ok)}.ins.lo{background:var(--warn-soft);border-color:transparent}.ins.lo span{color:var(--warn)}
+.dsec{padding:1.3rem 1.4rem}.dt{display:flex;gap:.8rem;align-items:flex-start;margin-bottom:1rem}.dt h3{margin:0}.dt p{margin:.15rem 0 0;color:var(--muted);font-size:13px}
+.dn{flex:none;width:30px;height:30px;border-radius:50%;background:var(--accent);color:var(--accent-ink);display:grid;place-items:center;font-weight:700}
+.dash h4{margin:0 0 .6rem;font-size:14px;color:var(--muted);font-weight:600}
+.dg2{display:grid;grid-template-columns:1.25fr 1fr;gap:1.6rem}
+.hb{display:grid;grid-template-columns:minmax(7rem,12rem) 1fr 3.2rem;gap:.6rem;align-items:center;margin:.45rem 0;font-size:13px}
+.hb .ht{position:relative;height:22px;background:var(--line-soft);border-radius:11px;overflow:hidden}
+.hb .ht i{display:block;height:100%;border-radius:11px}.hb .ht b{position:absolute;left:10px;top:50%;transform:translateY(-50%);font-size:12px;color:#fff;text-shadow:0 1px 2px rgba(0,0,0,.45)}
+.hb .hn{color:var(--muted);font-size:12px;text-align:right}
+.t-hi{background:linear-gradient(90deg,#1b7447,#35b36f)}.t-mid{background:linear-gradient(90deg,#c88410,#f1b84a)}.t-lo{background:linear-gradient(90deg,#b3261e,#e5675e)}.t-na,.t-na2{background:#8a97a8}
+.vcols{display:flex;gap:.6rem;align-items:flex-end;height:230px;padding-top:.4rem}
+.vc{flex:1;min-width:0;display:flex;flex-direction:column;align-items:center;height:100%;font-size:12px}
+.vc b{font-size:13px}.vc .vt{flex:1;width:100%;max-width:54px;background:var(--line-soft);border-radius:8px;display:flex;align-items:flex-end;overflow:hidden;margin:.3rem 0}
+.vc .vt i{display:block;width:100%;border-radius:8px 8px 0 0;min-height:2px}.vc span{font-weight:600}.vc small{color:var(--muted);font-size:11px}
+.vcols.gd{height:200px}
+.dtab td,.dtab th{text-align:center;vertical-align:middle;min-width:5rem}
+.heat td b{display:block;font-size:14px}.heat td small{color:var(--muted);font-size:11px}
+.dleg{display:flex;gap:1rem;flex-wrap:wrap;margin-top:.7rem;font-size:12px;color:var(--muted)}.dleg span{display:inline-flex;gap:.35rem;align-items:center}.dleg i{display:inline-block;width:11px;height:11px;border-radius:3px}
+.ring{position:relative;display:inline-grid;place-items:center;flex:none}.ring svg{position:absolute;inset:0}.ring circle{fill:none;stroke-width:9}.ring .rt{stroke:var(--line-soft)}
+.ring .rv{stroke-linecap:round;transition:stroke-dasharray .6s}.ring.hi .rv{stroke:#27a05f}.ring.mid .rv{stroke:#e0a020}.ring.lo .rv{stroke:#d04a40}.ring.na .rv{stroke:#8a97a8}
+.ring .rc{position:relative;text-align:center;line-height:1.1}.ring .rc b{font-size:1.4rem}.kpi .ringwrap{display:flex;align-items:center;gap:.8rem}.ring .rc small{font-size:.7em}.ring .rc span{display:block;font-size:11px;color:var(--muted)}
+.asm{display:grid;grid-template-columns:230px 1fr;gap:1.6rem;align-items:center}
+.aring{display:flex;flex-direction:column;align-items:center;gap:.8rem}.alg{display:flex;flex-direction:column;gap:.25rem;font-size:13px}.alg span{display:flex;gap:.4rem;align-items:center}.alg i{display:inline-block;width:11px;height:11px;border-radius:3px}.alg small{color:var(--muted)}
+.arow{display:grid;grid-template-columns:3.6rem 1fr 3.6rem;gap:.6rem;align-items:center;margin:.5rem 0}.al{font-weight:600}.ap{font-weight:700;text-align:right}
+.as{display:flex;height:28px;border-radius:8px;overflow:hidden;background:var(--line-soft)}.as.empty{align-items:center;padding-left:.6rem;color:var(--muted);font-size:12px}
+.as i{display:flex;align-items:center;justify-content:center;font-style:normal;font-size:11px;color:#fff;font-weight:600;min-width:0;overflow:hidden}
+.g3{background:#12803a}.g2{background:#4caf75}.g1{background:#e8b923}.g0{background:#c62828}
+.g1{color:#3a2e00}
+@media (max-width:820px){.dkpis{grid-template-columns:1fr 1fr}.dins{grid-template-columns:1fr}.dg2,.asm{grid-template-columns:1fr}.hb{grid-template-columns:7rem 1fr 3rem}}
 @media print{.top,.row .btn,.svs,#toast{display:none!important}body{background:#fff}.card{break-inside:avoid;border:1px solid #ccc}}
 .rvs{display:flex;gap:.4rem;flex-wrap:wrap;border-top:1px solid var(--line);padding-top:.55rem}
 .rvs span{flex:1 1 0;min-width:6.2rem;font-size:12px;border-radius:6px;padding:.28rem .5rem;display:flex;flex-direction:column;line-height:1.25;border:1px solid transparent}
@@ -472,49 +506,74 @@ function termKey(c){return String(c.year||'')+'/'+String(c.term||'');}
 function pc(n,d){return d?Math.round(n/d*1000)/10:null;}
 function pcs(v){return v===null?'–':r1(v)+'%';}
 function dashCalc(term){
-  var cs=S.courses.filter(function(c){return !term||termKey(c)===term;}),G={},ASMD={ara:{},chr:{},cmp:{}},levels={},nStu=0;
+  var cs=S.courses.filter(function(c){return !term||termKey(c)===term;}),G={},ASMD={ara:{},chr:{},cmp:{}},levels={},stu={},GD={'4':0,'3.5':0,'3':0,'2.5':0,'2':0,'1.5':0,'1':0,'0':0,'ร':0,'มส':0},ms=0,rr=0,lvTot={};
   cs.forEach(function(c){
     var lv=levelOf(c),ar=areaOf(c);levels[lv]=1;
-    var st=courseStats(c);nStu+=st.n;
-    var g=G[ar]=G[ar]||{},cell=g[lv]=g[lv]||{n:0,hi:0};
-    st.res.forEach(function(r){var gr=r.k.grade;if(/^[0-4](\.5)?$/.test(gr)){cell.n++;if(parseFloat(gr)>=3)cell.hi++;}});
+    var st=courseStats(c);studs(c).forEach(function(s){stu[s.id]=1;});
+    var g=G[ar]=G[ar]||{},cell=g[lv]=g[lv]||{n:0,hi:0},lt=lvTot[lv]=lvTot[lv]||{n:0,hi:0};
+    st.res.forEach(function(r){var gr=r.k.grade;
+      if(/^[0-4](\.5)?$/.test(gr)){cell.n++;lt.n++;GD[gr]=(GD[gr]||0)+1;if(parseFloat(gr)>=3){cell.hi++;lt.hi++;}}
+      else if(gr==='มส'){GD['มส']++;ms++;}else if(gr==='ร'){GD['ร']++;rr++;}});
     ['ara','chr','cmp'].forEach(function(k){var o=ASMD[k][lv]=ASMD[k][lv]||{t:0,l:[0,0,0,0],none:0};
       studs(c).forEach(function(s){var v=asmOf(c,k,s.id);if(v===null)o.none++;else{o.t++;o.l[v]++;}});});
   });
   var lvl=Object.keys(levels).sort(function(a,b){return levelRank(a)-levelRank(b);});
-  return {G:G,A:ASMD,levels:lvl,courses:cs.length,students:nStu};
+  return {G:G,A:ASMD,levels:lvl,courses:cs.length,students:Object.keys(stu).length,GD:GD,ms:ms,rr:rr,lvTot:lvTot};
 }
-function dBar(p,cls){return '<div class="dbar'+(cls?' '+cls:'')+'"><i style="width:'+(p||0)+'%"></i></div>';}
+function tier(p){return p===null?'na':p>=70?'hi':p>=50?'mid':'lo';}
+function ring(p,size,sub){
+  var r=size/2-9,cf=2*Math.PI*r,v=p===null?0:Math.max(0,Math.min(100,p)),t=tier(p);
+  return '<div class="ring '+t+'" style="width:'+size+'px;height:'+size+'px"><svg viewBox="0 0 '+size+' '+size+'" width="'+size+'" height="'+size+'"><circle class="rt" cx="'+size/2+'" cy="'+size/2+'" r="'+r+'"/><circle class="rv" cx="'+size/2+'" cy="'+size/2+'" r="'+r+'" stroke-dasharray="'+(cf*v/100)+' '+cf+'" transform="rotate(-90 '+size/2+' '+size/2+')"/></svg><div class="rc"><b>'+(p===null?'–':r1(p)+'<small>%</small>')+'</b>'+(sub?'<span>'+sub+'</span>':'')+'</div></div>';
+}
+function heat(p){if(p===null)return '';var c=p>=70?'27,128,74':p>=50?'217,150,20':'198,40,40',a=p>=70?.14+(p-70)/30*.5:p>=50?.3:.14+(50-p)/50*.4;return 'background:rgba('+c+','+a.toFixed(2)+')';}
 function viewDash(){
   var terms={};S.courses.forEach(function(c){terms[termKey(c)]=1;});
   var tl=Object.keys(terms).sort().reverse();
   if(!UI.dterm||tl.indexOf(UI.dterm)<0)UI.dterm=tl[0]||'';
-  var D=dashCalc(UI.dterm),L=D.levels;
-  var h='<main class="wrap dash"><div class="row" style="justify-content:space-between;margin:1rem 0 .4rem"><div><h2 style="margin:0">แดชบอร์ดสรุปผล</h2><p class="muted sm" style="margin:.2rem 0 0">'+D.courses+' รายวิชา · นักเรียน-รายวิชา '+D.students+' รายการ</p></div>'
-   +'<div class="row">'+fld('ปีการศึกษา/ภาคเรียน','<select data-f="dterm">'+tl.map(function(t){return '<option value="'+esc(t)+'"'+(t===UI.dterm?' selected':'')+'>'+esc(t.replace('/',' ภาคเรียนที่ '))+'</option>';}).join('')+'</select>')+'<button class="btn" data-act="dash-print">พิมพ์ / บันทึก PDF</button></div></div>';
+  var D=dashCalc(UI.dterm),L=D.levels,sch=(S.school&&S.school.name)||'';
+  var h='<main class="wrap dash"><div class="dhero"><div><div class="dk">สรุปผลการจัดการเรียนรู้</div><h2>แดชบอร์ดผู้บริหาร</h2><p>'+esc(sch)+' · ปีการศึกษา '+esc((UI.dterm||'').replace('/',' ภาคเรียนที่ '))+'</p></div>'
+   +'<div class="dctl"><select data-f="dterm" aria-label="ภาคเรียน">'+tl.map(function(t){return '<option value="'+esc(t)+'"'+(t===UI.dterm?' selected':'')+'>'+esc(t.replace('/',' ภาคเรียนที่ '))+'</option>';}).join('')+'</select><button class="btn" data-act="dash-print">พิมพ์ / PDF</button></div></div>';
   if(!D.courses)return h+'<div class="card"><p class="muted">ยังไม่มีรายวิชาในภาคเรียนนี้</p></div></main>';
-  /* 1 ผลการเรียน >= 3 */
-  var areas=AREAS.filter(function(a){return D.G[a]&&a!=='กิจกรรมพัฒนาผู้เรียน';}),tot={};
-  h+='<section class="card"><h3>1) ร้อยละของนักเรียนที่ได้ผลการเรียน 3.0 ขึ้นไป แยกกลุ่มสาระฯ และระดับชั้น</h3><p class="muted sm" style="margin-bottom:.6rem">คิดจาก (จำนวนที่ได้เกรด 3 ขึ้นไป ÷ จำนวนที่ได้เกรดตัวเลข 0–4) ไม่รวม มส / ร / ผ-มผ / ยังไม่ตัดสิน และไม่รวมวิชากิจกรรม</p>'
-   +'<div class="tw"><table class="dtab"><thead><tr><th style="text-align:left">กลุ่มสาระการเรียนรู้</th>'+L.map(function(l){return '<th>'+esc(l)+'</th>';}).join('')+'<th>รวม</th></tr></thead><tbody>'
-   +areas.map(function(a){var rn=0,rh=0;
-     var cells=L.map(function(l){var x=D.G[a][l];if(!x||!x.n)return '<td class="muted">–</td>';rn+=x.n;rh+=x.hi;tot[l]=tot[l]||{n:0,hi:0};tot[l].n+=x.n;tot[l].hi+=x.hi;var p=pc(x.hi,x.n);return '<td><b>'+pcs(p)+'</b><span class="sm muted"> '+x.hi+'/'+x.n+'</span>'+dBar(p)+'</td>';}).join('');
-     var p=pc(rh,rn);return '<tr><td style="text-align:left">'+esc(a)+'</td>'+cells+'<td>'+(rn?'<b>'+pcs(p)+'</b><span class="sm muted"> '+rh+'/'+rn+'</span>'+dBar(p):'–')+'</td></tr>';}).join('')
-   +'</tbody><tfoot><tr><td style="text-align:left"><b>ทุกกลุ่มสาระ</b></td>'+(function(){var an=0,ah=0;var c=L.map(function(l){var x=tot[l];if(!x)return '<td>–</td>';an+=x.n;ah+=x.hi;var p=pc(x.hi,x.n);return '<td><b>'+pcs(p)+'</b><span class="sm muted"> '+x.hi+'/'+x.n+'</span>'+dBar(p)+'</td>';}).join('');var p=pc(ah,an);return c+'<td><b>'+pcs(p)+'</b><span class="sm muted"> '+ah+'/'+an+'</span>'+dBar(p)+'</td>';})()+'</tr></tfoot></table></div>'
-   +(areas.length?'':'<p class="muted">ยังไม่มีผลการเรียนตัวเลขในภาคเรียนนี้</p>')+'</section>';
-  /* 2-4 assessments */
-  [['ara','2) สรุปผลการประเมินการอ่าน คิดวิเคราะห์ และเขียน'],['chr','3) สรุปผลการประเมินคุณลักษณะอันพึงประสงค์'],['cmp','4) สรุปผลการประเมินสมรรถนะสำคัญของผู้เรียน']].forEach(function(q){
+  /* รวมผลการเรียน */
+  var areas=AREAS.filter(function(a){return D.G[a]&&a!=='กิจกรรมพัฒนาผู้เรียน';}),aT={},allN=0,allH=0;
+  areas.forEach(function(a){var n=0,hi=0;L.forEach(function(l){var x=D.G[a][l];if(x){n+=x.n;hi+=x.hi;}});aT[a]={n:n,hi:hi,p:pc(hi,n)};allN+=n;allH+=hi;});
+  var allP=pc(allH,allN);
+  var ranked=areas.filter(function(a){return aT[a].n;}).sort(function(a,b){return aT[b].p-aT[a].p;});
+  var lvR=L.filter(function(l){return D.lvTot[l]&&D.lvTot[l].n;}).map(function(l){return {l:l,n:D.lvTot[l].n,hi:D.lvTot[l].hi,p:pc(D.lvTot[l].hi,D.lvTot[l].n)};});
+  /* KPI */
+  h+='<div class="dkpis">'
+   +'<div class="kpi"><span class="ki">📚</span><b>'+D.courses+'</b><span>รายวิชา</span></div>'
+   +'<div class="kpi"><span class="ki">🎓</span><b>'+D.students.toLocaleString('th-TH')+'</b><span>นักเรียน</span></div>'
+   +'<div class="kpi big"><div>'+ring(allP,92,'')+'</div><div><b class="kt">เกรด 3.0 ขึ้นไป</b><span>'+allH.toLocaleString('th-TH')+' จาก '+allN.toLocaleString('th-TH')+' รายการ</span></div></div>'
+   +'<div class="kpi warn"><span class="ki">⚠️</span><b>'+D.ms+'</b><span>มส · รอผล ร '+D.rr+'</span></div></div>';
+  /* insights */
+  if(ranked.length){var top=ranked[0],low=ranked[ranked.length-1],wl=lvR.slice().sort(function(a,b){return a.p-b.p;})[0];
+   h+='<div class="dins"><div class="ins hi"><small>กลุ่มสาระสูงสุด</small><b>'+esc(top)+'</b><span>'+pcs(aT[top].p)+'</span></div>'
+    +(ranked.length>1?'<div class="ins lo"><small>ควรติดตาม</small><b>'+esc(low)+'</b><span>'+pcs(aT[low].p)+'</span></div>':'')
+    +(lvR.length>1?'<div class="ins"><small>ระดับชั้นที่ต่ำสุด</small><b>'+esc(wl.l)+'</b><span>'+pcs(wl.p)+'</span></div>':'')+'</div>';}
+  /* section 1 */
+  h+='<section class="card dsec"><div class="dt"><span class="dn">1</span><div><h3>ผลการเรียน 3.0 ขึ้นไป</h3><p>ร้อยละของนักเรียนที่ได้เกรด 3 ขึ้นไป ÷ ผู้ที่ได้เกรดตัวเลข 0–4 (ไม่รวม มส / ร / ผ-มผ / ยังไม่ตัดสิน / วิชากิจกรรม)</p></div></div>'
+   +'<div class="dg2"><div><h4>แยกตามกลุ่มสาระการเรียนรู้</h4>'+(ranked.length?ranked.map(function(a){var x=aT[a];return '<div class="hb"><span class="hl">'+esc(a)+'</span><div class="ht"><i class="t-'+tier(x.p)+'" style="width:'+x.p+'%"></i><b>'+pcs(x.p)+'</b></div><span class="hn">'+x.hi+'/'+x.n+'</span></div>';}).join(''):'<p class="muted">ยังไม่มีผลการเรียนตัวเลข</p>')+'</div>'
+   +'<div><h4>แยกตามระดับชั้น</h4><div class="vcols">'+lvR.map(function(x){return '<div class="vc"><b>'+pcs(x.p)+'</b><div class="vt"><i class="t-'+tier(x.p)+'" style="height:'+x.p+'%"></i></div><span>'+esc(x.l)+'</span><small>'+x.hi+'/'+x.n+'</small></div>';}).join('')+'</div></div></div>'
+   +'<h4 style="margin-top:1.2rem">แผนที่ความร้อน: กลุ่มสาระ × ระดับชั้น</h4><div class="tw"><table class="dtab heat"><thead><tr><th style="text-align:left">กลุ่มสาระการเรียนรู้</th>'+L.map(function(l){return '<th>'+esc(l)+'</th>';}).join('')+'<th>รวม</th></tr></thead><tbody>'
+   +ranked.map(function(a){return '<tr><td style="text-align:left">'+esc(a)+'</td>'+L.map(function(l){var x=D.G[a][l];if(!x||!x.n)return '<td class="muted">–</td>';var p=pc(x.hi,x.n);return '<td style="'+heat(p)+'"><b>'+pcs(p)+'</b><small>'+x.hi+'/'+x.n+'</small></td>';}).join('')+'<td style="'+heat(aT[a].p)+'"><b>'+pcs(aT[a].p)+'</b><small>'+aT[a].hi+'/'+aT[a].n+'</small></td></tr>';}).join('')
+   +'</tbody></table></div><div class="dleg"><span><i class="t-hi"></i>70% ขึ้นไป</span><span><i class="t-mid"></i>50–69%</span><span><i class="t-lo"></i>ต่ำกว่า 50%</span></div></section>';
+  /* grade distribution */
+  var gk=['4','3.5','3','2.5','2','1.5','1','0','ร','มส'],gmax=Math.max.apply(null,gk.map(function(k){return D.GD[k]||0;}).concat([1])),gsum=gk.reduce(function(a,k){return a+(D.GD[k]||0);},0);
+  h+='<section class="card dsec"><div class="dt"><span class="dn">+</span><div><h3>การกระจายผลการเรียน</h3><p>จำนวนนักเรียน-รายวิชาในแต่ละระดับผลการเรียน (รวมทุกกลุ่มสาระ ไม่รวมวิชากิจกรรม)</p></div></div><div class="vcols gd">'
+   +gk.map(function(k){var n=D.GD[k]||0,c=(k==='มส'||k==='ร')?'na2':parseFloat(k)>=3?'hi':parseFloat(k)>=1.5?'mid':'lo';return '<div class="vc"><b>'+n+'</b><div class="vt"><i class="t-'+c+'" style="height:'+(n/gmax*100)+'%"></i></div><span>'+k+'</span><small>'+(gsum?pcs(pc(n,gsum)):'')+'</small></div>';}).join('')+'</div></section>';
+  /* assessments */
+  [['ara','2','การอ่าน คิดวิเคราะห์ และเขียน'],['chr','3','คุณลักษณะอันพึงประสงค์'],['cmp','4','สมรรถนะสำคัญของผู้เรียน']].forEach(function(q){
     var k=q[0],T={t:0,l:[0,0,0,0],none:0};
-    var rows=L.map(function(l){var o=D.A[k][l];if(!o)return '';T.t+=o.t;T.none+=o.none;for(var i=0;i<4;i++)T.l[i]+=o.l[i];return dRow(l,o);}).join('');
-    h+='<section class="card"><h3>'+q[1]+'</h3><p class="muted sm" style="margin-bottom:.6rem">นับทุกรายการประเมินของนักเรียนในแต่ละรายวิชา (ผ่านขึ้นไป = ผ่าน / ดี / ดีเยี่ยม) ไม่รวมรายการที่ยังประเมินไม่ครบ</p>'
-     +'<div class="tw"><table class="dtab"><thead><tr><th style="text-align:left">ระดับชั้น</th><th>ดีเยี่ยม</th><th>ดี</th><th>ผ่าน</th><th>ไม่ผ่าน</th><th style="min-width:11rem">สัดส่วน</th><th>ผ่านขึ้นไป</th><th>ยังไม่ประเมิน</th></tr></thead><tbody>'+rows+'</tbody><tfoot>'+dRow('รวมทุกระดับชั้น',T,true)+'</tfoot></table></div></section>';
+    L.forEach(function(l){var o=D.A[k][l];if(o){T.t+=o.t;T.none+=o.none;for(var i=0;i<4;i++)T.l[i]+=o.l[i];}});
+    var pp=T.t?pc(T.t-T.l[0],T.t):null;
+    h+='<section class="card dsec"><div class="dt"><span class="dn">'+q[1]+'</span><div><h3>ผลการประเมิน'+q[2]+'</h3><p>นับทุกรายการประเมินของนักเรียนในแต่ละรายวิชา ผ่านขึ้นไป = ผ่าน / ดี / ดีเยี่ยม (ไม่รวมที่ยังประเมินไม่ครบ '+T.none+' รายการ)</p></div></div>'
+     +'<div class="asm"><div class="aring">'+ring(pp,132,'ผ่านขึ้นไป')+'<div class="alg">'+[3,2,1,0].map(function(i){return '<span><i class="g'+i+'"></i>'+LV[i]+' <b>'+T.l[i]+'</b> <small>'+pcs(pc(T.l[i],T.t))+'</small></span>';}).join('')+'</div></div>'
+     +'<div class="abars">'+L.map(function(l){var o=D.A[k][l];if(!o||!o.t)return '<div class="arow"><span class="al">'+esc(l)+'</span><div class="as empty">ยังไม่มีผลประเมิน</div></div>';
+        return '<div class="arow"><span class="al">'+esc(l)+'</span><div class="as">'+[3,2,1,0].filter(function(i){return o.l[i]>0;}).map(function(i){var w=o.l[i]/o.t*100;return '<i class="g'+i+'" style="width:'+w+'%" title="'+LV[i]+' '+o.l[i]+' ('+r1(w)+'%)">'+(w>=9?r1(w)+'%':'')+'</i>';}).join('')+'</div><span class="ap">'+pcs(pc(o.t-o.l[0],o.t))+'</span></div>';}).join('')
+     +'<div class="dleg"><span><i class="g3"></i>ดีเยี่ยม</span><span><i class="g2"></i>ดี</span><span><i class="g1"></i>ผ่าน</span><span><i class="g0"></i>ไม่ผ่าน</span></div></div></div></section>';
   });
   return h+'</main>';
-}
-function dRow(lab,o,b){
-  var t=o.t,c=function(i){return t?'<b>'+o.l[i]+'</b><span class="sm muted"> '+pcs(pc(o.l[i],t))+'</span>':'–';};
-  var seg=t?[3,2,1,0].filter(function(i){return o.l[i]>0;}).map(function(i){return '<i class="g'+i+'" style="width:'+(o.l[i]/t*100)+'%" title="'+LV[i]+' '+o.l[i]+'"></i>';}).join(''):'';
-  return '<tr><td style="text-align:left">'+(b?'<b>'+lab+'</b>':esc(lab))+'</td><td>'+c(3)+'</td><td>'+c(2)+'</td><td>'+c(1)+'</td><td>'+c(0)+'</td><td><div class="dstk">'+seg+'</div></td><td>'+(t?'<b>'+pcs(pc(t-o.l[0],t))+'</b>':'–')+'</td><td class="muted">'+o.none+'</td></tr>';
 }
 
 /* ---------- ตารางสอน / วันที่ของแต่ละคาบ ---------- */
