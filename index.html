@@ -982,6 +982,33 @@ function refreshScore(){
 }
 
 /* --- attendance tab --- */
+function chgWk0(c){var st=pISO(c.start);if(!st)return null;var m=new Date(st.getTime());m.setDate(m.getDate()-((m.getDay()+6)%7));return m;}
+function isoOf(d){return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');}
+function chgSlots(per){var o=[];per.forEach(function(n,dow){for(var k=0;k<(Number(n)||0);k++)o.push(dow);});return o;}
+function chgPlan(c,INF,ses,a,b,per){
+  var wk0=chgWk0(c),slots=chgSlots(per),out=[],short=0;
+  for(var w=a;w<=b;w++){
+    var g=[];ses.forEach(function(se,i){if(INF[i].week===w)g.push(se);});
+    g.forEach(function(se,i){if(slots[i]===undefined){short++;return;}
+      if(wk0){var d=new Date(wk0.getTime());d.setDate(d.getDate()+(w-1)*7+slots[i]);out.push({se:se,date:isoOf(d),w:w,dow:slots[i]});}});
+  }
+  return {out:out,short:short};
+}
+function chgPanel(c,INF,ses){
+  var maxW=INF.length?INF[INF.length-1].week:1,g=UI.chg;
+  if(!g||g.cid!==c.id)g=UI.chg={cid:c.id,a:1,b:maxW,per:(c.sched||[0,0,0,0,0]).slice(0,5)};
+  g.a=Math.max(1,Math.min(maxW,g.a));g.b=Math.max(g.a,Math.min(maxW,g.b));
+  if(!UI.chgOpen)return '<div class="card row" style="align-items:center"><div style="flex:1 1 260px"><b>ตารางสอนเปลี่ยน?</b> <span class="muted sm">เปลี่ยนวันที่ของคาบเรียนเป็นช่วงสัปดาห์ได้อัตโนมัติ</span></div><button class="btn" data-act="chg-toggle">เปลี่ยนวันอัตโนมัติ</button></div>';
+  var wopts=[];for(var w=1;w<=maxW;w++)wopts.push([String(w),'สัปดาห์ที่ '+w]);
+  var pl=chgPlan(c,INF,ses,g.a,g.b,g.per),sum=g.per.reduce(function(x,y){return x+(Number(y)||0);},0);
+  var first=pl.out.filter(function(x){return x.w===g.a;}).map(function(x){var d=pISO(x.date);return DAYS7[d.getDay()]+' '+d.getDate()+' '+TM[d.getMonth()];}).join(' · ');
+  return '<section class="card"><div class="row" style="align-items:center;margin-bottom:.4rem"><h3 style="flex:1 1 auto;margin:0">เปลี่ยนวันเรียนอัตโนมัติ</h3><button class="btn sm" data-act="chg-toggle">ปิด</button></div>'
+   +'<p class="muted sm" style="margin-bottom:.6rem">กรณีตารางสอนเปลี่ยน เลือกช่วงสัปดาห์ แล้วกำหนดจำนวนคาบในแต่ละวันของตารางใหม่ ระบบจะกำหนดวันที่ของคาบในช่วงนั้นให้ใหม่ทั้งหมด (ข้อมูลการมา/ขาดของนักเรียนไม่เปลี่ยน)</p>'
+   +'<div class="row">'+fld('จากสัปดาห์ที่','<select data-f="chg" data-k="a">'+opts(wopts,String(g.a))+'</select>')+fld('ถึงสัปดาห์ที่','<select data-f="chg" data-k="b">'+opts(wopts,String(g.b))+'</select>')+'</div>'
+   +'<div class="row" style="margin-top:.5rem">'+DN5.map(function(d,i){return fld('วัน'+d+' (คาบ)','<select data-f="chg" data-k="p" data-i="'+i+'">'+opts([0,1,2,3,4,5,6].map(function(n){return [String(n),String(n)];}),String(g.per[i]||0))+'</select>');}).join('')+'</div>'
+   +'<p class="sm" style="margin:.6rem 0;color:var(--'+(pl.short?'bad':'muted')+')">ตารางใหม่รวม '+sum+' คาบ/สัปดาห์'+(pl.short?' — น้อยกว่าจำนวนคาบในบางสัปดาห์ ('+pl.short+' คาบจะไม่ถูกเปลี่ยนวัน) ให้เพิ่มจำนวนคาบ':'')+(first?'<br>ตัวอย่างสัปดาห์ที่ '+g.a+': '+first:'')+(!chgWk0(c)?'<br><b>ยังไม่ได้ตั้งวันเริ่มสอน</b> ไปที่แท็บ ตั้งค่า แล้วใส่วันเริ่มสอนก่อน':'')+'</p>'
+   +'<div class="row"><button class="btn p" data-act="chg-apply"'+(chgWk0(c)&&pl.out.length?'':' disabled')+'>เปลี่ยนวันสัปดาห์ที่ '+g.a+' – '+g.b+'</button><button class="btn" data-act="chg-reset">คืนค่าตามตารางสอนเดิม (สัปดาห์ที่ '+g.a+' – '+g.b+')</button></div></section>';
+}
 function tabAtt(c){
   var ss=studs(c);if(!ss.length)return noStudents(c);
   fillAtt(c);
@@ -989,6 +1016,7 @@ function tabAtt(c){
   var ses=c.sessions.slice().sort(function(a,b){return (a.n||0)-(b.n||0);});
   var rec=recorded(c),hrs=rec.reduce(function(a,x){return a+(x.hrs||1);},0),INF=sesInfo(c,ses);
   var h=_myBox+'<div class="card row" style="align-items:center"><div style="flex:1 1 260px"><b>'+ses.length+' คาบ</b> <span class="muted sm">'+ppwOf(c)+' คาบ/สัปดาห์ × '+WEEKS+' สัปดาห์ = '+(ppwOf(c)*WEEKS)+' คาบ ตามหน่วยกิต'+(esc(c.credit)?' '+esc(c.credit):'')+' (เปลี่ยนที่แท็บ ตั้งค่า)</span>'+(ses.length!==(Number(c.hours)||0)?' <button class="btn sm" data-act="ses-sync">ปรับช่องให้ครบ '+esc(c.hours)+' คาบ</button>':'')+'</div><button class="btn sm" data-act="ses-add">+ เพิ่มอีก 1 คาบ</button></div>';
+  h+=chgPanel(c,INF,ses);
   h+='<div class="legend"><span><b>ม</b> มา</span><span><b>ข</b> ขาด</span><span><b>ป</b> ลาป่วย</span><span><b>ก</b> ลากิจ</span><span><b>ส</b> มาสาย (นับเป็นมา)</span><span>แตะช่องเพื่อเปลี่ยนสถานะ</span></div>';
   h+='<p class="muted sm" style="margin-bottom:.6rem">เช็คแล้ว '+rec.length+' จาก '+ses.length+' คาบ · เกณฑ์เวลาเรียนขั้นต่ำร้อยละ '+esc(c.minAtt)+(c.leaveCounts?' · นับการลาเป็นเวลาเรียน':' · ไม่นับการลาเป็นเวลาเรียน')+'</p>';
   if(!ses.length)return h+'<div class="card empty"><h3>ยังไม่มีช่องเวลาเรียน</h3><p class="muted">กำหนดจำนวนคาบที่แท็บ ตั้งค่า แล้วกดสร้างช่อง หรือกดเพิ่มทีละคาบ</p><button class="btn p" data-act="ses-sync">สร้างช่องตามจำนวนคาบ ('+esc(c.hours)+' คาบ)</button></div>';
@@ -1356,6 +1384,13 @@ A['att-all']=function(el){var c=curCourse(),se=el.dataset.c;studs(c).forEach(fun
 A['ses-del']=function(el){var c=curCourse(),se=el.dataset.c;if(!arm('ses'+se))return;c.sessions=c.sessions.filter(function(x){return x.id!==se;});Object.keys(c.att).forEach(function(s){delete c.att[s][se];});save();render();};
 A['col-ind']=function(el){var c=curCourse(),x=c.cols.find(function(q){return q.id===el.dataset.id;});if(!x)return;x.inds=x.inds||[];var i=el.dataset.i,p=x.inds.indexOf(i);if(p>-1)x.inds.splice(p,1);else x.inds.push(i);recalcCols(c);save();render();};
 A['ses-add']=function(){var c=curCourse(),mx=c.sessions.reduce(function(a,x){return Math.max(a,x.n||0);},0);c.sessions.push({id:uid(),n:mx+1,date:'',hrs:1});save();render();};
+A['chg-toggle']=function(){UI.chgOpen=!UI.chgOpen;render();};
+A['chg-apply']=function(){var c=curCourse(),g=UI.chg,ses=c.sessions.slice().sort(function(a,b){return (a.n||0)-(b.n||0);}),INF=sesInfo(c,ses),pl=chgPlan(c,INF,ses,g.a,g.b,g.per);
+  if(!pl.out.length){toast('ยังไม่มีคาบที่จะเปลี่ยน (ตรวจวันเริ่มสอนและจำนวนคาบ)');return;}
+  if(!confirm('เปลี่ยนวันที่ของ '+pl.out.length+' คาบ ในสัปดาห์ที่ '+g.a+' – '+g.b+' ตามตารางใหม่ ต้องการทำต่อหรือไม่?'))return;
+  pl.out.forEach(function(x){x.se.date=x.date;});save();render();toast('เปลี่ยนวันที่ '+pl.out.length+' คาบแล้ว');};
+A['chg-reset']=function(){var c=curCourse(),g=UI.chg,ses=c.sessions.slice().sort(function(a,b){return (a.n||0)-(b.n||0);}),INF=sesInfo(c,ses),n=0;
+  ses.forEach(function(se,i){if(INF[i].week>=g.a&&INF[i].week<=g.b&&se.date){se.date='';n++;}});save();render();toast(n?'คืนค่าตามตารางสอนเดิม '+n+' คาบแล้ว':'ไม่มีคาบที่ถูกแก้วันที่ในช่วงนี้');};
 A['ses-date']=function(el){UI.dateEdit=el.dataset.c;render();};
 A['ses-sync']=function(){var c=curCourse();syncSessions(c);save();render();};
 A['all-csv']=function(){dl('pp5-all-'+today()+'.csv','﻿'+toCSV(buildAll(),','));};
@@ -1641,6 +1676,7 @@ root.addEventListener('change',function(e){
     if(k==='name'||k==='code'){var t=document.getElementById('ctitle');if(t)t.textContent=(c.code?c.code+' ':'')+c.name;}
     else if(k==='classId'||k==='otherClass'||k==='mode'||k==='teacherId'||k==='term'||k==='year'||k==='credit')render();
   }else if(f==='cut'){var x2=num(v);if(x2===null||x2<0||x2>100){toast('กรอกร้อยละ 0–100');render();return;}c.cuts[+el.dataset.i]=x2;save();render();}
+  else if(f==='chg'){var g=UI.chg;if(g){var k=el.dataset.k;if(k==='p')g.per[+el.dataset.i]=Number(v)||0;else g[k]=Number(v)||1;}render();}
   else if(f==='sesdate'){var se=c.sessions.find(function(x){return x.id===el.dataset.c;});if(se){se.date=v;save();}UI.dateEdit=null;render();}
   else if(f==='tfilter'){UI.tf=v;render();}
   else if(f==='cfl'||f==='cfa'||f==='cfs'){UI.cf=UI.cf||{};UI.cf[{cfl:'lv',cfa:'ar',cfs:'so'}[f]]=v;render();}
