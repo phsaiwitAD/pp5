@@ -479,20 +479,20 @@ function attCalc(c,sid,rec){
   return {tot:tot,pres:pres,abs:abs,leave:leave,pct:tot>0?pres/tot*100:null};
 }
 function stCalc(c,sid,rec){
-  var sc=c.scores[sid]||{},tot=0,max=0,miss=0,ph={pre:0,mid:0,post:0,fin:0},pm={pre:0,mid:0,post:0,fin:0},ind={};
+  var sc=c.scores[sid]||{},tot=0,max=0,miss=0,low=0,ph={pre:0,mid:0,post:0,fin:0},pm={pre:0,mid:0,post:0,fin:0},ind={};
   c.cols.forEach(function(col){
     max+=col.max;pm[col.phase]+=col.max;var v=sc[col.id],has=(v!==undefined&&v!==null);
-    if(has){tot+=v;ph[col.phase]+=v;}else miss++;
+    if(has){tot+=v;ph[col.phase]+=v;if(col.phase!=='fin'&&col.max>0&&v/col.max*100<(c.indPass==null?50:c.indPass))low++;}else miss++;
     (col.inds||[]).forEach(function(iid){var o=ind[iid]||(ind[iid]={s:0,ms:0,miss:0});if(has){o.s+=v;o.ms+=col.max;}else o.miss++;});
   });
   var pct=max>0?Math.round(tot/max*10000)/100:0,att=attCalc(c,sid,rec),grade;
   if(c.mode==='act'){var ar=(c.actRes||{})[sid];grade=(att.pct!==null&&att.pct<c.minAtt)?'มส':(ar==='มผ'?'มผ':'ผ');}
   else if(!c.cols.length||max<=0)grade='-';
   else if(att.pct!==null&&att.pct<c.minAtt)grade='มส';
-  else if(miss>0)grade='ร';
+  else if(miss>0||low>0)grade='ร';
   else if(c.mode==='pass')grade=pct>=c.passPct?'ผ':'มผ';
   else{grade='0';for(var i=0;i<7;i++){if(pct>=c.cuts[i]){grade=String(GP[i]);break;}}}
-  return {tot:tot,max:max,miss:miss,pct:pct,ph:ph,pm:pm,ind:ind,att:att,grade:grade};
+  return {tot:tot,max:max,miss:miss,low:low,pct:pct,ph:ph,pm:pm,ind:ind,att:att,grade:grade};
 }
 function courseStats(c){
   var ss=studs(c),rec=recorded(c),cells=c.cols.length*ss.length,filled=0,dist={};
@@ -1087,10 +1087,10 @@ function tabGrade(c){
   var groups=PH.map(function(p,i){return {k:p[0],n:p[1],i:i};}).filter(function(g){return pm[g.k]>0;});
   h+='<div class="tw"><table><thead><tr><th class="s1">เลขที่</th><th class="s2">ชื่อ-สกุล</th>'+groups.map(function(g){return '<th class="pg'+g.i+'">'+g.n+'<br>('+r1(pm[g.k])+')</th>';}).join('')
    +'<th>รวม<br>('+r1(total)+')</th><th>ร้อยละ</th><th>เวลาเรียน<br>(ร้อยละ)</th><th>ผลการเรียน</th><th>หมายเหตุ</th></tr></thead><tbody>'
-   +st.res.map(function(r){var k=r.k,note=k.grade==='มส'?'เวลาเรียนต่ำกว่าร้อยละ '+c.minAtt:k.grade==='ร'?'ยังไม่ได้กรอกคะแนน '+k.miss+' ช่อง':(GDESC[k.grade]||'');
+   +st.res.map(function(r){var k=r.k,note=k.grade==='มส'?'เวลาเรียนต่ำกว่าร้อยละ '+c.minAtt:k.grade==='ร'?(k.miss?'ยังไม่ได้กรอกคะแนน '+k.miss+' ช่อง':'คะแนนระหว่างเรียนต่ำกว่าร้อยละ '+(c.indPass==null?50:c.indPass)+' จำนวน '+k.low+' ช่อง'):(GDESC[k.grade]||'');
      return '<tr><td class="s1">'+r.s.no+'</td><td class="s2">'+esc(r.s.name)+'</td>'+groups.map(function(g){return '<td>'+r1(k.ph[g.k])+'</td>';}).join('')
       +'<td class="tot">'+r1(k.tot)+'</td><td>'+r1(k.pct)+'</td><td>'+(k.att.pct===null?'–':r1(k.att.pct))+'</td><td>'+gp(k.grade)+'</td><td style="text-align:left;white-space:nowrap">'+esc(note)+'</td></tr>';}).join('')
-   +'</tbody></table></div><p class="muted sm">ลำดับการตัดสิน: เวลาเรียนต่ำกว่าเกณฑ์ = มส · กรอกคะแนนไม่ครบ = ร · นอกนั้นตัดสินตามร้อยละคะแนนรวม เปลี่ยนเกณฑ์ได้ที่แท็บ ตั้งค่า</p>';
+   +'</tbody></table></div><p class="muted sm">ลำดับการตัดสิน: เวลาเรียนต่ำกว่าเกณฑ์ = มส · กรอกคะแนนไม่ครบ หรือคะแนนระหว่างเรียน (ก่อนกลางภาค/กลางภาค/หลังกลางภาค ไม่รวมปลายภาค) ช่องใดต่ำกว่าร้อยละ '+(c.indPass==null?50:c.indPass)+' ของคะแนนเต็มช่องนั้น = ร · นอกนั้นตัดสินตามร้อยละคะแนนรวม เปลี่ยนเกณฑ์ได้ที่แท็บ ตั้งค่า</p>';
   return h;
 }
 
