@@ -184,6 +184,7 @@ td.sel{--rb:color-mix(in srgb,var(--accent) 22%,var(--surface))!important;box-sh
 .ab.s,.ab.k{background:var(--warn-soft);color:var(--warn);border-color:transparent}
 .ab.l{background:var(--accent-soft);color:var(--accent);border-color:transparent}
 .ab.n{border-style:dashed;color:var(--muted)}
+select.abs{width:3rem;height:2.3rem;text-align:center;text-align-last:center;padding:0 .2rem;font:inherit;font-weight:700;appearance:none;-webkit-appearance:none;background-image:none}
 .mini{font-size:11px;padding:.05rem .3rem;border:1px solid var(--line);border-radius:4px;background:var(--surface);cursor:pointer;margin-top:3px;color:var(--muted)}
 .mini.d{color:var(--bad)} .mini.d.armed{background:var(--bad);color:var(--surface)}
 select.lv{width:4.4rem;padding:.3rem .2rem;text-align:center}
@@ -1017,7 +1018,7 @@ function tabAtt(c){
   var rec=recorded(c),hrs=rec.reduce(function(a,x){return a+(x.hrs||1);},0),INF=sesInfo(c,ses);
   var h=_myBox+'<div class="card row" style="align-items:center"><div style="flex:1 1 260px"><b>'+ses.length+' คาบ</b> <span class="muted sm">'+ppwOf(c)+' คาบ/สัปดาห์ × '+WEEKS+' สัปดาห์ = '+(ppwOf(c)*WEEKS)+' คาบ ตามหน่วยกิต'+(esc(c.credit)?' '+esc(c.credit):'')+' (เปลี่ยนที่แท็บ ตั้งค่า)</span>'+(ses.length!==(Number(c.hours)||0)?' <button class="btn sm" data-act="ses-sync">ปรับช่องให้ครบ '+esc(c.hours)+' คาบ</button>':'')+'</div><button class="btn sm" data-act="ses-add">+ เพิ่มอีก 1 คาบ</button></div>';
   h+=chgPanel(c,INF,ses);
-  h+='<div class="legend"><span><b>ม</b> มา</span><span><b>ข</b> ขาด</span><span><b>ป</b> ลาป่วย</span><span><b>ก</b> ลากิจ</span><span><b>ส</b> มาสาย (นับเป็นมา)</span><span>แตะช่องเพื่อเปลี่ยนสถานะ</span></div>';
+  h+='<div class="legend"><span><b>ม</b> มา</span><span><b>ข</b> ขาด</span><span><b>ป</b> ลาป่วย</span><span><b>ก</b> ลากิจ</span><span><b>ส</b> มาสาย (นับเป็นมา)</span><span>กดช่องแล้วเลือกสถานะจากเมนู</span></div>';
   h+='<p class="muted sm" style="margin-bottom:.6rem">เช็คแล้ว '+rec.length+' จาก '+ses.length+' คาบ · เกณฑ์เวลาเรียนขั้นต่ำร้อยละ '+esc(c.minAtt)+(c.leaveCounts?' · นับการลาเป็นเวลาเรียน':' · ไม่นับการลาเป็นเวลาเรียน')+'</p>';
   if(!ses.length)return h+'<div class="card empty"><h3>ยังไม่มีช่องเวลาเรียน</h3><p class="muted">กำหนดจำนวนคาบที่แท็บ ตั้งค่า แล้วกดสร้างช่อง หรือกดเพิ่มทีละคาบ</p><button class="btn p" data-act="ses-sync">สร้างช่องตามจำนวนคาบ ('+esc(c.hours)+' คาบ)</button></div>';
   var wkG=[];INF.forEach(function(f,i){var g=wkG[wkG.length-1];if(g&&g.w===f.week)g.n++;else wkG.push({w:f.week,n:1});});
@@ -1029,7 +1030,7 @@ function tabAtt(c){
    +'</tr></thead><tbody>'
    +ss.map(function(s){var a=attCalc(c,s.id,rec);
      return '<tr><td class="s1">'+s.no+'</td><td class="s2">'+esc(s.name)+'</td>'
-      +ses.map(function(se){var st=(c.att[s.id]||{})[se.id]||'';return '<td><button class="ab '+ACLS[st]+'" data-act="att-cell" data-s="'+s.id+'" data-c="'+se.id+'" aria-label="'+esc(s.name)+' '+esc(se.date)+'">'+st+'</button></td>';}).join('')
+      +ses.map(function(se){var st=(c.att[s.id]||{})[se.id]||'';return '<td><select class="ab abs '+ACLS[st]+'" data-f="attsel" data-s="'+s.id+'" data-c="'+se.id+'" aria-label="'+esc(s.name)+' คาบ '+se.n+'">'+[['','–'],['ม','ม'],['ข','ข'],['ป','ป'],['ก','ก'],['ส','ส']].map(function(o){return '<option value="'+o[0]+'"'+(o[0]===st?' selected':'')+'>'+o[1]+'</option>';}).join('')+'</select></td>';}).join('')
       +'<td>'+r1(a.pres)+'</td><td>'+r1(a.abs)+'</td><td>'+r1(a.leave)+'</td><td class="tot">'+(a.pct===null?'–':r1(a.pct))+'</td><td>'+(a.pct===null?'–':(a.pct>=c.minAtt?'<span class="lv-pill l3">ผ่าน</span>':'<span class="lv-pill l0">มส</span>'))+'</td></tr>';}).join('')
    +'</tbody></table></div><p class="muted sm">ช่องที่ยังว่างในครั้งที่เช็คแล้วนับเป็นขาด · ครั้งที่ยังไม่มีการเช็คเลยจะไม่ถูกนำมาคิดร้อยละ</p>';
   return h;
@@ -1677,6 +1678,7 @@ root.addEventListener('change',function(e){
     else if(k==='classId'||k==='otherClass'||k==='mode'||k==='teacherId'||k==='term'||k==='year'||k==='credit')render();
   }else if(f==='cut'){var x2=num(v);if(x2===null||x2<0||x2>100){toast('กรอกร้อยละ 0–100');render();return;}c.cuts[+el.dataset.i]=x2;save();render();}
   else if(f==='chg'){var g=UI.chg;if(g){var k=el.dataset.k;if(k==='p')g.per[+el.dataset.i]=Number(v)||0;else g[k]=Number(v)||1;}render();}
+  else if(f==='attsel'){var sid=el.dataset.s,cid=el.dataset.c;c.att[sid]=c.att[sid]||{};if(v)c.att[sid][cid]=v;else delete c.att[sid][cid];save();render();}
   else if(f==='sesdate'){var se=c.sessions.find(function(x){return x.id===el.dataset.c;});if(se){se.date=v;save();}UI.dateEdit=null;render();}
   else if(f==='tfilter'){UI.tf=v;render();}
   else if(f==='cfl'||f==='cfa'||f==='cfs'){UI.cf=UI.cf||{};UI.cf[{cfl:'lv',cfa:'ar',cfs:'so'}[f]]=v;render();}
