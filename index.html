@@ -24,8 +24,8 @@
   color-scheme:dark;
 }
 .themedock{position:fixed;right:12px;bottom:12px;z-index:50;display:flex;gap:8px;flex-wrap:wrap;justify-content:flex-end;max-width:calc(100vw - 24px)}.themedock .themebtn{position:static}select.themebtn{appearance:auto;max-width:15rem}
-.festbar{position:fixed;left:0;right:0;top:0;height:24px;z-index:60;display:flex;align-items:center;justify-content:center;gap:.6rem;color:#fff;font-size:13px;font-weight:600;background:var(--festbar);letter-spacing:.2px}.festbar svg{width:16px;height:16px;flex:none}
-html[data-fest] body{padding-top:24px}html[data-fest] .top{top:24px}
+.festbar{position:fixed;left:0;right:0;top:0;height:6px;z-index:60;background:var(--festbar)}
+html[data-fest] body{padding-top:6px}html[data-fest] .top{top:6px}
 .festfx{position:fixed;inset:0;pointer-events:none;z-index:40;overflow:hidden}.festfx i{position:absolute;top:-12px;width:var(--sz,7px);height:var(--sz,7px);border-radius:50%;background:var(--fx);opacity:.8;animation:festfall var(--du,12s) linear var(--de,0s) infinite}
 @keyframes festfall{to{transform:translate3d(var(--dx,30px),105vh,0) rotate(360deg)}}
 @media (prefers-reduced-motion:reduce){.festfx{display:none}}@media print{.festbar,.festfx{display:none}html[data-fest] body{padding-top:0}}
@@ -384,7 +384,7 @@ select.lv{width:4.4rem;padding:.3rem .2rem;text-align:center}
       r.style.setProperty('--hero','linear-gradient(135deg,'+g[0]+' 0%,'+g[1]+' 55%,'+g[2]+' 100%)');
       r.style.setProperty('--brandbg','radial-gradient(120% 90% at 0% 0%,'+g[2]+' 0%,transparent 50%),linear-gradient(160deg,'+g[0]+',#0b1020)');
       r.style.setProperty('--festbar','linear-gradient(90deg,'+g[0]+','+g[1]+' 50%,'+g[2]+')');
-      bar=document.createElement('div');bar.id='festBar';bar.className='festbar';bar.setAttribute('role','note');bar.innerHTML=IC[row[5]]+'<span>'+row[3]+'</span>'+IC[row[5]];document.body.appendChild(bar);
+      bar=document.createElement('div');bar.id='festBar';bar.className='festbar';bar.setAttribute('aria-hidden','true');document.body.appendChild(bar);
       f=document.createElement('div');f.id='festFx';f.className='festfx';f.setAttribute('aria-hidden','true');f.style.setProperty('--fx',row[4]==='space'?'#e8ecff':'#ffffffcc');
       var h='';for(var i=0;i<22;i++){h+='<i style="left:'+((i*4.7+3)%100).toFixed(1)+'%;--sz:'+(4+(i*7)%6)+'px;--du:'+(9+(i*5)%9)+'s;--de:-'+((i*3)%11)+'s;--dx:'+(((i*13)%60)-30)+'px"></i>';}
       f.innerHTML=h;document.body.appendChild(f);}
