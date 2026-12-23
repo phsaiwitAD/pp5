@@ -23,6 +23,12 @@
   --ok:#66d19a; --ok-soft:#173a2a; --warn:#f0b65e; --warn-soft:#3a2c11; --bad:#ff8c82; --bad-soft:#46211e;
   color-scheme:dark;
 }
+.themedock{position:fixed;right:12px;bottom:12px;z-index:50;display:flex;gap:8px;flex-wrap:wrap;justify-content:flex-end;max-width:calc(100vw - 24px)}.themedock .themebtn{position:static}select.themebtn{appearance:auto;max-width:15rem}
+.festbar{position:fixed;left:0;right:0;top:0;height:24px;z-index:60;display:flex;align-items:center;justify-content:center;gap:.6rem;color:#fff;font-size:13px;font-weight:600;background:var(--festbar);letter-spacing:.2px}.festbar svg{width:16px;height:16px;flex:none}
+html[data-fest] body{padding-top:24px}html[data-fest] .top{top:24px}
+.festfx{position:fixed;inset:0;pointer-events:none;z-index:40;overflow:hidden}.festfx i{position:absolute;top:-12px;width:var(--sz,7px);height:var(--sz,7px);border-radius:50%;background:var(--fx);opacity:.8;animation:festfall var(--du,12s) linear var(--de,0s) infinite}
+@keyframes festfall{to{transform:translate3d(var(--dx,30px),105vh,0) rotate(360deg)}}
+@media (prefers-reduced-motion:reduce){.festfx{display:none}}@media print{.festbar,.festfx{display:none}html[data-fest] body{padding-top:0}}
 .themebtn{position:fixed;right:12px;bottom:12px;z-index:50;border:1px solid var(--line);background:var(--surface);color:var(--ink);border-radius:999px;padding:.45rem .85rem;font:inherit;font-size:13px;cursor:pointer;box-shadow:0 2px 8px rgba(0,0,0,.18);min-height:40px}.themebtn:hover{border-color:var(--accent)}@media print{.themebtn{display:none}}
 *{box-sizing:border-box}
 body{background:var(--bg);color:var(--ink);font:15px/1.55 var(--fb);padding-inline:16px;padding-block:0 56px}
@@ -76,7 +82,7 @@ textarea{resize:vertical}
 .cc .bar.ok i{background:#12803a}.cc .bar.mid i{background:#e8b923}.cc .bar.lo i{background:#d04a40}
 
 .dash{max-width:1100px}
-.dhero{display:flex;justify-content:space-between;align-items:flex-end;gap:1rem;flex-wrap:wrap;margin:1rem 0;padding:1.5rem 1.6rem;border-radius:16px;color:#fff;background:linear-gradient(135deg,#1c3277 0%,#2d5ad6 55%,#4b7bff 100%);box-shadow:0 10px 30px rgba(36,63,143,.28);position:relative;overflow:hidden}
+.dhero{display:flex;justify-content:space-between;align-items:flex-end;gap:1rem;flex-wrap:wrap;margin:1rem 0;padding:1.5rem 1.6rem;border-radius:16px;color:#fff;background:var(--hero,linear-gradient(135deg,#1c3277 0%,#2d5ad6 55%,#4b7bff 100%));box-shadow:0 10px 30px rgba(36,63,143,.28);position:relative;overflow:hidden}
 .dhero:after{content:"";position:absolute;right:-60px;top:-80px;width:260px;height:260px;border-radius:50%;background:rgba(255,255,255,.08)}
 .dhero h2{margin:.1rem 0;font-size:1.7rem;color:#fff}.dhero p{margin:0;opacity:.85}.dhero .dk{font-size:12px;letter-spacing:.12em;opacity:.75}
 .dctl{display:flex;gap:.5rem;align-items:center;position:relative;z-index:1}.dctl select{background:rgba(255,255,255,.95);color:#17212c;border:0;border-radius:8px;padding:.45rem .6rem}.dctl .btn{background:rgba(255,255,255,.16);color:#fff;border:1px solid rgba(255,255,255,.4)}
@@ -214,7 +220,7 @@ select.lv{width:4.4rem;padding:.3rem .2rem;text-align:center}
 .chipb.on{background:var(--accent);border-color:var(--accent);color:var(--accent-ink)}
 .legend{display:flex;flex-wrap:wrap;gap:.3rem 1rem;font-size:13px;color:var(--muted);margin-bottom:10px}
 .login{display:grid;grid-template-columns:1.05fr 1fr;min-height:min(640px,calc(100vh - 32px));margin:0 auto;max-width:1040px;border-radius:20px;overflow:hidden;background:var(--surface);border:1px solid var(--line);box-shadow:0 24px 60px -24px rgba(20,32,70,.35),0 2px 6px rgba(20,32,70,.06);margin-top:clamp(0px,5vh,48px)}
-.lbrand{position:relative;color:#eef2ff;padding:clamp(1.8rem,4vw,3rem);display:flex;flex-direction:column;justify-content:space-between;gap:2rem;background:radial-gradient(120% 90% at 0% 0%,#3a58b8 0%,transparent 55%),radial-gradient(100% 80% at 100% 100%,#1d2f6e 0%,transparent 60%),linear-gradient(160deg,#16255a,#0d1740);overflow:hidden}
+.lbrand{position:relative;color:#eef2ff;padding:clamp(1.8rem,4vw,3rem);display:flex;flex-direction:column;justify-content:space-between;gap:2rem;background:var(--brandbg,radial-gradient(120% 90% at 0% 0%,#3a58b8 0%,transparent 55%),radial-gradient(100% 80% at 100% 100%,#1d2f6e 0%,transparent 60%),linear-gradient(160deg,#16255a,#0d1740));overflow:hidden}
 .lbrand::before{content:"";position:absolute;inset:0;background:repeating-linear-gradient(135deg,rgba(255,255,255,.045) 0 1px,transparent 1px 22px);pointer-events:none}
 .lbrand::after{content:"";position:absolute;width:340px;height:340px;right:-120px;bottom:-120px;border-radius:50%;border:1px solid rgba(255,255,255,.18);box-shadow:0 0 0 38px rgba(255,255,255,.04),0 0 0 80px rgba(255,255,255,.03);pointer-events:none}
 .lbrand>*{position:relative;z-index:1}
@@ -257,6 +263,141 @@ select.lv{width:4.4rem;padding:.3rem .2rem;text-align:center}
 
 <script src="config.js" onerror="void 0"></script>
 <script>
+/* ---------- ธีมเทศกาล / วันสำคัญ ---------- */
+(function(){
+  var K='pp5fest';
+  function svg(inner,mode){return '<svg viewBox="0 0 24 24" '+(mode==='s'?'fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"':'fill="currentColor"')+' aria-hidden="true">'+inner+'</svg>';}
+  var IC={
+    tree:svg('<path d="M12 2l5 7h-3l4 6h-4l3 5H7l3-5H6l4-6H7z"/><rect x="11" y="20" width="2" height="3"/>'),
+    spark:svg('<path d="M12 3v5M12 16v5M3 12h5M16 12h5M5.6 5.6l3.5 3.5M14.9 14.9l3.5 3.5M18.4 5.6l-3.5 3.5M9.1 14.9l-3.5 3.5"/>','s'),
+    lantern:svg('<rect x="11" y="1" width="2" height="3"/><rect x="8" y="3.5" width="8" height="2" rx="1"/><ellipse cx="12" cy="12" rx="7" ry="6.5"/><rect x="8" y="18.5" width="8" height="2" rx="1"/><path d="M11 20.5h2V23h-2z"/>'),
+    drop:svg('<path d="M12 2C9 7 5.5 10.5 5.5 14.5a6.5 6.5 0 0 0 13 0C18.5 10.5 15 7 12 2z"/>'),
+    star:svg('<path d="M12 2l2.9 6.9 7.1.6-5.4 4.7 1.7 7-6.3-3.8-6.3 3.8 1.7-7L2 9.5l7.1-.6z"/>'),
+    heart:svg('<path d="M12 21s-7-4.6-9.3-9A5.2 5.2 0 0 1 12 6.5 5.2 5.2 0 0 1 21.3 12C19 16.4 12 21 12 21z"/>'),
+    book:svg('<path d="M4 5a2 2 0 0 1 2-2h13v16H6a2 2 0 0 0-2 2z"/><path d="M4 21V5"/>','s'),
+    flask:svg('<path d="M9 2h6v2h-1v5l5 9a2 2 0 0 1-1.7 3H6.7A2 2 0 0 1 5 18l5-9V4H9z"/>'),
+    planet:svg('<circle cx="12" cy="12" r="5"/><ellipse cx="12" cy="12" rx="10" ry="3.5" fill="none" stroke="currentColor" stroke-width="1.6" transform="rotate(-20 12 12)"/>'),
+    moon:svg('<path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/>'),
+    sun:svg('<circle cx="12" cy="12" r="4.5"/><path d="M12 1.5v3M12 19.5v3M1.5 12h3M19.5 12h3M4.6 4.6l2.1 2.1M17.3 17.3l2.1 2.1M19.4 4.6l-2.1 2.1M6.7 17.3l-2.1 2.1" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>'),
+    leaf:svg('<path d="M20 4C9 4 4 9 4 16c0 1.5.4 2.8 1 4 1.2-4 4-7.5 9-10-4.5 3-7 6.5-8 10.5 1 .3 2 .5 3 .5 7 0 10-6 11-17z"/>'),
+    lotus:svg('<path d="M12 4c2.5 3 3.5 6 0 10-3.5-4-2.5-7 0-10zM4 9c4 0 7 2 8 6-4 .5-7-1-8-6zM20 9c-4 0-7 2-8 6 4 .5 7-1 8-6z"/>'),
+    pumpkin:svg('<ellipse cx="12" cy="14" rx="9" ry="7"/><rect x="11" y="3.5" width="2" height="4"/>'),
+    pi:svg('<text x="12" y="19" text-anchor="middle" font-size="20" font-weight="700" font-family="serif">π</text>'),
+    flag:svg('<path d="M5 2v20M5 4h13l-3 4 3 4H5"/>','s')};
+  /* จานสี: g = สีไล่เฉด 3 จุด, L = โหมดสว่าง, D = โหมดมืด */
+  var P={
+    red:{g:['#7a0f10','#c4231b','#e8a317'],L:['#b3261e','#fbe2df'],D:['#ff8c82','#3a0c0a','#46211e']},
+    green:{g:['#0f4d2a','#1f8a4c','#c62828'],L:['#1b6b3a','#dcf2e5'],D:['#7fd6a0','#0b2416','#173a2a']},
+    navy:{g:['#101c4d','#2b3f9e','#c89b2b'],L:['#1f3a8a','#e2e8f7'],D:['#f0c75e','#2a1f00','#3a2f12']},
+    aqua:{g:['#075985','#0ea5c6','#f5b21a'],L:['#0b6e99','#d9eff8'],D:['#7dd3f0','#06222e','#12384a']},
+    sky:{g:['#0c4a6e','#0284c7','#7dd3fc'],L:['#0369a1','#dbeefb'],D:['#7dd3fc','#04283b','#12384a']},
+    pink:{g:['#831843','#db2777','#f9a8d4'],L:['#b83280','#fce4f0'],D:['#f4a6d2','#3a0a26','#4a1d38']},
+    purple:{g:['#4c1d95','#7c3aed','#c4b5fd'],L:['#6d28d9','#ede4fb'],D:['#c4b5fd','#1e0a4a','#2e2352']},
+    gold:{g:['#713f12','#ca8a04','#eab308'],L:['#a16207','#fef3c7'],D:['#fcd34d','#2a1f00','#3a2f12']},
+    orange:{g:['#7c2d12','#ea580c','#fb923c'],L:['#c2410c','#ffedd5'],D:['#fdba74','#3a1604','#4a2a12']},
+    saffron:{g:['#78350f','#d97706','#fbbf24'],L:['#b45309','#fdebd0'],D:['#fbbf24','#2a1700','#3d2a0c']},
+    teal:{g:['#0f3d3a','#0f766e','#14b8a6'],L:['#0f766e','#d5f3ef'],D:['#5eead4','#042f2c','#12403d']},
+    space:{g:['#0b1026','#312e81','#6d28d9'],L:['#4338ca','#e0e7ff'],D:['#a5b4fc','#14123a','#26255a']}};
+  var DAY=864e5;
+  function T0(y,m,d){return new Date(y,m-1,d);}
+  /* กฎการตรวจวัน: คืน true ถ้า t (วันนี้) อยู่ในช่วง */
+  function fx(m,d,b,a){return function(t){var x=T0(t.getFullYear(),m,d),df=Math.round((t-x)/DAY);return df>=-b&&df<=a;};}
+  function ymd(list,b,a){return function(t){for(var i=0;i<list.length;i++){var p=list[i].split('-'),df=Math.round((t-T0(+p[0],+p[1],+p[2]))/DAY);if(df>=-b&&df<=a)return true;}return false;};}
+  function rg(m1,d1,m2,d2){return function(t){var v=(t.getMonth()+1)*100+t.getDate(),a=m1*100+d1,b=m2*100+d2;return a<=b?(v>=a&&v<=b):(v>=a||v<=b);};}
+  function nthSat(m,n,b){return function(t){var x=T0(t.getFullYear(),m,1);x.setDate(1+((6-x.getDay()+7)%7)+7*(n-1));var df=Math.round((t-x)/DAY);return df>=-b&&df<=0;};}
+  var CNY={2026:'02-17',2027:'02-06',2028:'01-26',2029:'02-13',2030:'02-03',2031:'01-23',2032:'02-11',2033:'01-31',2034:'02-19',2035:'02-08'};
+  function cny(t){var c=CNY[t.getFullYear()];if(!c)return false;var x=new Date(t.getFullYear()+'-'+c+'T00:00:00'),df=Math.round((t-x)/DAY);return df>=-5&&df<=10;}
+  /* วันเพ็ญตามดาราศาสตร์ (Meeus) ใช้หาวันลอยกระทง */
+  function fullMoon(k){var T=k/1236.85,r=Math.PI/180,E=1-0.002516*T,
+    M=(2.5534+29.1053567*k)*r,Mp=(201.5643+385.81693528*k)*r,F=(160.7108+390.67050284*k)*r,
+    jde=2451550.09766+29.530588861*k+0.00015437*T*T-0.40614*Math.sin(Mp)+0.17302*E*Math.sin(M)+0.01614*Math.sin(2*Mp)+0.01043*Math.sin(2*F)+0.00734*E*Math.sin(Mp-M)-0.00515*E*Math.sin(Mp+M)+0.00209*E*E*Math.sin(2*M);
+    return new Date((jde-2440587.5)*DAY+7*3600e3);}
+  function loy(t){var y=t.getFullYear(),k0=Math.round((y+10/12-2000)*12.3685)-0.5;
+    for(var k=k0-3;k<=k0+3;k++){var f=fullMoon(k),m=f.getUTCMonth()+1,d=f.getUTCDate();
+      if(f.getUTCFullYear()===y&&(m===11||(m===10&&d>=30))){var x=T0(y,m,d),df=Math.round((t-x)/DAY);return df>=-2&&df<=1;}}
+    return false;}
+  var ECL_L=['2026-03-03','2026-08-28','2028-01-12','2028-07-06','2028-12-31','2029-06-26','2029-12-20','2030-06-15'];
+  var ECL_S=['2026-08-12','2027-02-06','2027-08-02','2028-01-26','2028-07-22','2030-06-01','2030-11-25'];
+  /* [key,กลุ่ม,ชื่อ,ข้อความริบบิ้น,จานสี,ไอคอน,กฎ,ตั้งอัตโนมัติ] — เรียงตามลำดับความสำคัญ */
+  var L=[
+    ['makha','ไทย','วันมาฆบูชา','วันมาฆบูชา','saffron','lotus',ymd(['2026-03-03','2027-02-21'],1,0)],
+    ['visakha','ไทย','วันวิสาขบูชา','วันวิสาขบูชา','saffron','lotus',ymd(['2026-05-31','2027-05-20'],1,0)],
+    ['asalha','ไทย','วันอาสาฬหบูชา / เข้าพรรษา','วันอาสาฬหบูชา · วันเข้าพรรษา','saffron','lotus',ymd(['2026-07-29','2027-07-18'],1,2)],
+    ['loy','ไทย','วันลอยกระทง','สุขสันต์วันลอยกระทง','aqua','drop',loy],
+    ['children','ไทย','วันเด็กแห่งชาติ','สุขสันต์วันเด็กแห่งชาติ','orange','star',nthSat(1,2,5)],
+    ['teacher','ไทย','วันครู','สุขสันต์วันครู','purple','book',fx(1,16,2,0)],
+    ['chakri','ไทย','วันจักรี','วันจักรี','gold','flag',fx(4,6,1,0)],
+    ['coronation','ไทย','วันฉัตรมงคล','วันฉัตรมงคล','gold','flag',fx(5,4,1,0)],
+    ['king','ไทย','วันเฉลิมพระชนมพรรษา ร.10','วันเฉลิมพระชนมพรรษา ๒๘ กรกฎาคม','gold','star',fx(7,28,4,0)],
+    ['thaiLang','ไทย','วันภาษาไทยแห่งชาติ','วันภาษาไทยแห่งชาติ','red','book',fx(7,29,0,0)],
+    ['mother','ไทย','วันแม่แห่งชาติ','สุขสันต์วันแม่แห่งชาติ','sky','lotus',fx(8,12,4,0)],
+    ['sciday','ไทย','วันวิทยาศาสตร์แห่งชาติ','วันวิทยาศาสตร์แห่งชาติ','teal','flask',fx(8,18,2,0)],
+    ['piya','ไทย','วันปิยมหาราช','วันปิยมหาราช','pink','flag',fx(10,23,2,0)],
+    ['father','ไทย','วันพ่อแห่งชาติ','สุขสันต์วันพ่อแห่งชาติ','gold','star',fx(12,5,4,0)],
+    ['consti','ไทย','วันรัฐธรรมนูญ','วันรัฐธรรมนูญ','sky','flag',fx(12,10,1,0)],
+    ['xmas','เทศกาล','คริสต์มาส','สุขสันต์วันคริสต์มาส','green','tree',rg(12,15,12,26)],
+    ['newyear','เทศกาล','ปีใหม่','สวัสดีปีใหม่','navy','spark',rg(12,27,1,5)],
+    ['cny','เทศกาล','ตรุษจีน','ซินนี่ฮวบไฉ่ · สุขสันต์วันตรุษจีน','red','lantern',cny],
+    ['songkran','เทศกาล','สงกรานต์','สุขสันต์วันสงกรานต์','aqua','drop',rg(4,8,4,17)],
+    ['valentine','สากล','วันวาเลนไทน์','Happy Valentine\u2019s Day','pink','heart',fx(2,14,2,0)],
+    ['women','สากล','วันสตรีสากล','วันสตรีสากล','purple','heart',fx(3,8,1,0)],
+    ['earth','สากล','วันคุ้มครองโลก','วันคุ้มครองโลก · Earth Day','green','leaf',fx(4,22,2,0)],
+    ['env','สากล','วันสิ่งแวดล้อมโลก','วันสิ่งแวดล้อมโลก','green','leaf',fx(6,5,1,0)],
+    ['pride','สากล','Pride Month (เลือกเอง)','Happy Pride Month','purple','heart',rg(6,1,6,30),false],
+    ['teachers','สากล','วันครูโลก','วันครูโลก','purple','book',fx(10,5,1,0)],
+    ['halloween','สากล','ฮาโลวีน','Happy Halloween','orange','pumpkin',fx(10,31,4,0)],
+    ['scigirls','วิทย์/ดาราศาสตร์','วันสตรีและเด็กหญิงในวิทยาศาสตร์','วันสตรีและเด็กหญิงในวิทยาศาสตร์สากล','teal','flask',fx(2,11,1,0)],
+    ['pi','วิทย์/ดาราศาสตร์','วันพาย (π) / ไอน์สไตน์','Pi Day 3.14 · วันเกิดไอน์สไตน์','teal','pi',fx(3,14,1,0)],
+    ['yuri','วิทย์/ดาราศาสตร์','วันยูริ (มนุษย์ไปอวกาศ)','12 เมษายน · วันที่มนุษย์เดินทางสู่อวกาศ','space','planet',fx(4,12,1,0)],
+    ['apollo','วิทย์/ดาราศาสตร์','วันลงจอดดวงจันทร์ (Apollo 11)','20 กรกฎาคม · วันที่มนุษย์ก้าวลงบนดวงจันทร์','space','moon',fx(7,20,1,0)],
+    ['lunar','วิทย์/ดาราศาสตร์','จันทรุปราคา','จันทรุปราคา · ชวนดูดวงจันทร์','space','moon',ymd(ECL_L,1,1)],
+    ['solar','วิทย์/ดาราศาสตร์','สุริยุปราคา','สุริยุปราคา · ห้ามมองดวงอาทิตย์ด้วยตาเปล่า','space','sun',ymd(ECL_S,1,1)],
+    ['spaceweek','วิทย์/ดาราศาสตร์','สัปดาห์อวกาศโลก','World Space Week 4–10 ต.ค.','space','planet',rg(10,4,10,10)],
+    ['equiMar','วิทย์/ดาราศาสตร์','วสันตวิษุวัต (กลางวัน=กลางคืน)','วสันตวิษุวัต · กลางวันเท่ากลางคืน','space','sun',fx(3,20,1,1)],
+    ['solJun','วิทย์/ดาราศาสตร์','ครีษมายัน (กลางวันยาวสุดในซีกโลกเหนือ)','ครีษมายัน · วันที่กลางวันยาวที่สุดของซีกโลกเหนือ','space','sun',fx(6,21,1,1)],
+    ['equiSep','วิทย์/ดาราศาสตร์','ศารทวิษุวัต','ศารทวิษุวัต · กลางวันเท่ากลางคืน','space','sun',fx(9,23,1,0)],
+    ['solDec','วิทย์/ดาราศาสตร์','เหมายัน (กลางคืนยาวสุดในซีกโลกเหนือ)','เหมายัน · วันที่กลางคืนยาวที่สุดของซีกโลกเหนือ','space','moon',fx(12,21,0,1)],
+    ['quad','วิทย์/ดาราศาสตร์','ฝนดาวตกควอดแดรนต์','ฝนดาวตกควอดแดรนต์ · คืนวันที่ 3–4 ม.ค.','space','star',fx(1,4,1,0)],
+    ['perse','วิทย์/ดาราศาสตร์','ฝนดาวตกเพอร์ซิอัส','ฝนดาวตกเพอร์ซิอัส · คืนวันที่ 12–13 ส.ค.','space','star',fx(8,13,2,0)],
+    ['orion','วิทย์/ดาราศาสตร์','ฝนดาวตกโอไรโอนิดส์','ฝนดาวตกโอไรโอนิดส์ · คืนวันที่ 21–22 ต.ค.','space','star',fx(10,22,1,0)],
+    ['leonid','วิทย์/ดาราศาสตร์','ฝนดาวตกสิงโต','ฝนดาวตกสิงโต · คืนวันที่ 17–18 พ.ย.','space','star',fx(11,18,1,0)],
+    ['gem','วิทย์/ดาราศาสตร์','ฝนดาวตกเจมินิดส์','ฝนดาวตกเจมินิดส์ · คืนวันที่ 13–14 ธ.ค.','space','star',fx(12,14,1,0)]
+  ];
+  var BY={};L.forEach(function(r){BY[r[0]]=r;});
+  var MODE=null;
+  function valid(v){return (v==='auto'||v==='off'||BY[v])?v:'auto';}
+  function get(){if(MODE!==null)return MODE;try{return valid(localStorage.getItem(K));}catch(e){return 'auto';}}
+  function today(){if(window.__festToday){var p=window.__festToday.split('-');return T0(+p[0],+p[1],+p[2]);}var n=new Date();return T0(n.getFullYear(),n.getMonth()+1,n.getDate());}
+  function pick(t){for(var i=0;i<L.length;i++){if(L[i][7]===false)continue;try{if(L[i][6](t))return L[i][0];}catch(e){}}return '';}
+  function current(){var m=get();return m==='auto'?pick(today()):m==='off'?'':m;}
+  function isDark(){var r=document.documentElement,t=r.getAttribute('data-theme');return t==='dark'||(t!=='light'&&window.matchMedia&&matchMedia('(prefers-color-scheme: dark)').matches);}
+  var VARS=['--accent','--accent-ink','--accent-soft','--hero','--brandbg','--festbar'];
+  function apply(){
+    var r=document.documentElement,k=current(),row=BY[k];
+    VARS.forEach(function(v){r.style.removeProperty(v);});
+    var bar=document.getElementById('festBar'),f=document.getElementById('festFx');if(bar)bar.remove();if(f)f.remove();
+    if(!row){r.removeAttribute('data-fest');}
+    else{
+      var pal=P[row[4]],g=pal.g,d=isDark();
+      r.setAttribute('data-fest',k);
+      r.style.setProperty('--accent',d?pal.D[0]:pal.L[0]);r.style.setProperty('--accent-ink',d?pal.D[1]:'#ffffff');r.style.setProperty('--accent-soft',d?pal.D[2]:pal.L[1]);
+      r.style.setProperty('--hero','linear-gradient(135deg,'+g[0]+' 0%,'+g[1]+' 55%,'+g[2]+' 100%)');
+      r.style.setProperty('--brandbg','radial-gradient(120% 90% at 0% 0%,'+g[2]+' 0%,transparent 50%),linear-gradient(160deg,'+g[0]+',#0b1020)');
+      r.style.setProperty('--festbar','linear-gradient(90deg,'+g[0]+','+g[1]+' 50%,'+g[2]+')');
+      bar=document.createElement('div');bar.id='festBar';bar.className='festbar';bar.setAttribute('role','note');bar.innerHTML=IC[row[5]]+'<span>'+row[3]+'</span>'+IC[row[5]];document.body.appendChild(bar);
+      f=document.createElement('div');f.id='festFx';f.className='festfx';f.setAttribute('aria-hidden','true');f.style.setProperty('--fx',row[4]==='space'?'#e8ecff':'#ffffffcc');
+      var h='';for(var i=0;i<22;i++){h+='<i style="left:'+((i*4.7+3)%100).toFixed(1)+'%;--sz:'+(4+(i*7)%6)+'px;--du:'+(9+(i*5)%9)+'s;--de:-'+((i*3)%11)+'s;--dx:'+(((i*13)%60)-30)+'px"></i>';}
+      f.innerHTML=h;document.body.appendChild(f);}
+  }
+  document.addEventListener('DOMContentLoaded',function(){
+    document.addEventListener('pp5theme',apply);
+    if(window.matchMedia)try{matchMedia('(prefers-color-scheme: dark)').addEventListener('change',apply);}catch(e){}
+    apply();});
+  window.__festSetMode=function(v){v=valid(v||'auto');if(v===MODE)return;MODE=v;try{localStorage.setItem(K,v);}catch(e){}apply();};
+  window.__festOptions=function(sel){var h='<option value="auto"'+(sel==='auto'?' selected':'')+'>อัตโนมัติตามปฏิทิน'+(sel==='auto'&&BY[current()]?' (ตอนนี้: '+BY[current()][2]+')':'')+'</option><option value="off"'+(sel==='off'?' selected':'')+'>ปิดธีมเทศกาล</option>',grp='';
+    L.forEach(function(r){if(r[1]!==grp){if(grp)h+='</optgroup>';h+='<optgroup label="'+r[1]+'">';grp=r[1];}h+='<option value="'+r[0]+'"'+(sel===r[0]?' selected':'')+'>'+r[2]+'</option>';});return h+'</optgroup>';};
+  window.__festApply=apply;window.__festPick=function(d){var p=d.split('-');return pick(T0(+p[0],+p[1],+p[2]));};window.__festLoy=function(y){var o=[];for(var m=10;m<=11;m++)for(var d=1;d<=30;d++){if(loy(T0(y,m,d)))o.push(m+'/'+d);}return o.join(' ');};
+})();
 /* ---------- โหมดสว่าง/มืด ---------- */
 (function(){
   var K='pp5theme',M=['auto','light','dark'],L={auto:'อัตโนมัติ',light:'สว่าง',dark:'มืด'},I={auto:'◐',light:'☀',dark:'☾'};
@@ -265,8 +406,8 @@ select.lv{width:4.4rem;padding:.3rem .2rem;text-align:center}
     var b=document.getElementById('themeBtn');if(b){b.innerHTML='<span aria-hidden="true">'+I[m]+'</span> '+L[m];b.title='เปลี่ยนโหมดสี (ตอนนี้: '+L[m]+')';b.setAttribute('aria-label','โหมดสี: '+L[m]+' กดเพื่อเปลี่ยน');}}
   apply(get());
   document.addEventListener('DOMContentLoaded',function(){
-    var b=document.createElement('button');b.id='themeBtn';b.type='button';b.className='themebtn';document.body.appendChild(b);
-    b.addEventListener('click',function(){var m=M[(M.indexOf(get())+1)%3];try{localStorage.setItem(K,m);}catch(e){}apply(m);});
+    var dock=document.getElementById('themeDock');if(!dock){dock=document.createElement('div');dock.className='themedock';dock.id='themeDock';document.body.appendChild(dock);}var b=document.createElement('button');b.id='themeBtn';b.type='button';b.className='themebtn';dock.insertBefore(b,dock.firstChild);
+    b.addEventListener('click',function(){var m=M[(M.indexOf(get())+1)%3];try{localStorage.setItem(K,m);}catch(e){}apply(m);document.dispatchEvent(new Event('pp5theme'));});
     apply(get());});
 })();
 
@@ -1279,7 +1420,8 @@ function aSchool(){
    +fld('จังหวัด','<input data-f="sch" data-k="province" value="'+esc(S.school.province)+'">')
    +fld('ผู้อำนวยการโรงเรียน (แสดงท้ายหน้าปก)','<input data-f="sch" data-k="director" value="'+esc(S.school.director)+'">')
    +fld('ปีการศึกษาปัจจุบัน','<input data-f="sch" data-k="year" value="'+esc(S.school.year)+'">')
-   +fld('ภาคเรียนปัจจุบัน','<select data-f="sch" data-k="term">'+opts([['1','1'],['2','2']],S.school.term)+'</select>')+'</div>'
+   +fld('ภาคเรียนปัจจุบัน','<select data-f="sch" data-k="term">'+opts([['1','1'],['2','2']],S.school.term)+'</select>')
+   +'<label class="fld" style="grid-column:1/-1"><span>ธีมเทศกาล / วันสำคัญ (ทุกคนที่เข้าระบบจะเห็นตามนี้)</span><select data-f="sch" data-k="fest">'+(window.__festOptions?__festOptions(S.school.fest||'auto'):'')+'</select><small class="muted">เลือก “อัตโนมัติ” ให้ระบบเปลี่ยนธีมตามวันในปฏิทิน หรือเลือกธีมใดธีมหนึ่งค้างไว้ หรือปิดธีม</small></label></div>'
    +'<div class="row" style="margin-top:.9rem;align-items:center">'+(lg&&lg.url?'<img class="logo-pv" src="'+esc(lg.url)+'" alt="ตราโรงเรียน"><button class="btn sm d" data-act="logo-del">ลบตรา</button>':'<span class="muted sm">ยังไม่ได้ใส่ตราโรงเรียน</span>')
    +fld('ตราโรงเรียน (ไฟล์รูป แสดงบนหน้าปก ไม่บังคับ)','<input type="file" data-f="logo" accept="image/png,image/jpeg">')+'</div></section>'
    +'<form class="card" data-form="execpass"><h3>ผู้บริหาร (ดูข้อมูลได้อย่างเดียว)</h3><p class="muted sm" style="margin-bottom:.6rem">ผู้บริหารเข้าสู่ระบบด้วยชื่อผู้ใช้และรหัสผ่านนี้ ดูรายวิชา ข้อมูลทุกห้อง และดาวน์โหลด ปพ.5 ได้ แต่แก้ไขข้อมูลไม่ได้ เว้นรหัสผ่านว่างเพื่อปิดการใช้งาน</p><div class="row">'+fld('ชื่อผู้ใช้','<input name="eu" value="'+esc(UI.execUser||'exec')+'" autocapitalize="off" spellcheck="false" autocomplete="off">')+fld('รหัสผ่านผู้บริหาร (อย่างน้อย 6 ตัวอักษร)','<input name="ex" value="'+esc(UI.execPass||'')+'" autocomplete="off">')+'<button class="btn p" type="submit">บันทึกรหัส</button></div></form>'
@@ -1296,6 +1438,7 @@ function aData(){
 
 /* ---------- render ---------- */
 function render(fresh){
+  if(window.__festSetMode)__festSetMode((S&&S.school&&S.school.fest)||(PUB&&PUB.fest)||'auto');
   var sy=window.scrollY,tws=[].map.call(document.querySelectorAll('.tw'),function(e){return [e.scrollLeft,e.scrollTop];});
   var h;
   if(UI.loading)h='<p class="muted" style="padding:4rem 0;text-align:center">กำลังโหลด…</p>';
@@ -1733,7 +1876,7 @@ root.addEventListener('change',function(e){
     save();toast('ย้ายไปห้อง '+nk.name+' แล้ว (เลขที่ '+ms.no+')');render();}
   else if(f==='stu'){var st=S.students.find(function(s){return s.id===id;});if(!st)return;
     if(k==='no'){var nn=num(v);if(nn===null)return render();st.no=nn;}else st[k]=v.trim();save();render();}
-  else if(f==='sch'){S.school[k]=v.trim();save();if(k==='name'){var b=document.querySelector('.brand');if(b)b.textContent=S.school.name;}}
+  else if(f==='sch'){S.school[k]=v.trim();save();if(k==='fest'&&window.__festSetMode)__festSetMode(v);if(k==='name'){var b=document.querySelector('.brand');if(b)b.textContent=S.school.name;}}
 });
 
 /* forms */
